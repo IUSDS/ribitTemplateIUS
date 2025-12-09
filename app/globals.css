@@ -1,0 +1,53 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Marcellus&family=Playwrite+AU+SA:wght@100..400&family=Rubik+Vinyl&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"); */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@custom-variant dark (&:where(.dark, .dark *));
+
+.glow-effect {
+  /* this is for /about bttom image , family owned ... */
+  filter: drop-shadow(0px 10px 2.5px black);
+}
+
+.glow-effect-logo {
+  /* filter: contrast(0.1); */
+  filter: drop-shadow(0px 5px 2.5px #0b204f);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.sliding-text {
+  animation: slidingText;
+  animation-duration: 18s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  right: -100%;
+}
+
+@keyframes slidingText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .mobile-landscape-nav {
+    height: 50px !important;
+  }
+  .mt { 
+    margin-top: 50px !important;
+  }
+}
+
+
+
