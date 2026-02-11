@@ -1,7 +1,9 @@
-import AboutUs from "@/components/AboutUs/AboutUs";
-import AboutUs2 from "@/components/AboutUs/AboutUs2";
 import Hero from "@/components/Hero/Hero";
-import { aboutUsData, aboutUsData2 } from "@/utils/data/aboutUsData/data";
+import WhyRibit from "@/components/homeV2/WhyRibit";
+import SeriesSection from "@/components/homeV2/SeriesSection";
+import BoatCatalog from "@/components/homeV2/BoatCatalog";
+import DealerQuote from "@/components/homeV2/DealerQuote";
+import { homeV2Data } from "@/utils/HomeV2Data/data";
 import { heroData } from "@/utils/data/heroData/data";
 import { homePageMeta } from "@/utils/data/metaData/meta";
 import Script from "next/script";
@@ -61,18 +63,16 @@ export default function Home() {
       />
 
 
-      <main className="flex flex-col mb-24">
+    <main className="flex flex-col">
+      <div id="home" className="scroll-mt-[120px]">
         <Hero heroData={heroData} />
-        <AboutUs aboutUsData={aboutUsData} />
-        <AboutUs2
-          text={aboutUsData2.welcomeNote}
-          abtUsImg={aboutUsData2.aboutUsimg2}
-          heading1={aboutUsData2.mainHeading1}
-          heading2={aboutUsData2.mainHeading2 ? aboutUsData2.mainHeading2 : ""}
-          direction={"lr"}
-          type={"home"}
-        />
-      </main>
+      </div>
+
+      <SeriesSection data={homeV2Data} />
+      <BoatCatalog data={homeV2Data} />
+      <WhyRibit data={homeV2Data} />
+      <DealerQuote data={homeV2Data} />
+    </main>
     </>
   );
 }

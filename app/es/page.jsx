@@ -1,12 +1,9 @@
-import AboutUs from "@/components/AboutUs/AboutUs";
-import AboutUs2 from "@/components/AboutUs/AboutUs2";
+import WhyRibit from "@/components/homeV2/WhyRibit";
+import SeriesSection from "@/components/homeV2/SeriesSection";
+import BoatCatalog from "@/components/homeV2/BoatCatalog";
+import DealerQuote from "@/components/homeV2/DealerQuote";
+import { homeV2DataSpanish } from "@/utils/HomeV2Data/data";
 import Hero from "@/components/Hero/Hero";
-import {
-  aboutUsData2Spanish,
-  aboutUsDataSpanish,
-} from "@/utils/data/aboutUsData/data";
-import { heroDataSpanish } from "@/utils/data/heroData/data";
-
 // app/layout.js
 
 export const metadata = {
@@ -49,21 +46,15 @@ export const metadata = {
  */
 export default function Home() {
   return (
-    <main className="flex flex-col gap-36">
-      <Hero heroData={heroDataSpanish} />
-      <AboutUs aboutUsData={aboutUsDataSpanish} />
-      <AboutUs2
-        text={aboutUsData2Spanish.welcomeNote}
-        abtUsImg={aboutUsData2Spanish.aboutUsimg2}
-        heading1={aboutUsData2Spanish.mainHeading1}
-        heading2={
-          aboutUsData2Spanish.mainHeading2
-            ? aboutUsData2Spanish.mainHeading2
-            : ""
-        }
-        direction={"lr"}
-        type={"home"}
-      />
+    <main className="flex flex-col">
+      <div id="home" className="scroll-mt-[120px]">
+        <Hero heroData={homeV2DataSpanish} />
+      </div>
+
+      <SeriesSection data={homeV2DataSpanish} />
+      <BoatCatalog data={homeV2DataSpanish} />
+      <WhyRibit data={homeV2DataSpanish} />
+      <DealerQuote data={homeV2DataSpanish} />
     </main>
   );
 }
