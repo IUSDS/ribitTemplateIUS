@@ -1,7 +1,9 @@
 import HeroBanner from '@/components/Hero/HeroBanner'
+import BoatCatalog from '@/components/HomeV2/BoatCatalog';
 import ModelGallery from '@/components/modelsPage/ModelGallery'
 import ModelsPageHeadingSection from '@/components/modelsPage/ModelsPageHeadingSection'
 import { modelsPageMeta } from '@/utils/data/metaData/meta';
+import { homeV2Data } from '@/utils/HomeV2Data/data';
 import Script from 'next/script';
 import React from 'react'
 
@@ -59,7 +61,7 @@ export default function page() {
       <main className='flex flex-col gap-20'>
         <HeroBanner heading={"Models"} />
         <ModelsPageHeadingSection />
-        <ModelGallery />
+        <BoatCatalog data={homeV2Data} />
       </main>
     </>
   )

@@ -1,10 +1,11 @@
-import Team from "@/components/team/Team";
-import React from "react";
+import {
+  AboutStoryHeader,
+  AboutStorySplit,
+  AboutStatsStrip,
+  AboutValuesGrid,
+} from "@/components/AboutUsV2";
 import HeroBanner from "@/components/Hero/HeroBanner";
-import AboutUs from "@/components/AboutUs/AboutUs";
-import StandardEquipment from "@/components/standardEquipment/StandardEquipment";
-import { aboutUsDataSpanish } from "@/utils/data/aboutUsData/data";
-import { standardEquipmentDataSpanish } from "@/utils/data/standardEquipments/data";
+import { aboutPageDataEs } from "@/utils/AboutV2Data/data";
 
 export const metadata = {
   title: "Sobre Nosotros | Rib-It Boats",
@@ -49,12 +50,10 @@ export default function page() {
   return (
     <main className="flex flex-col gap-20">
       <HeroBanner heading={"Sobre Nosotros"} />
-      <AboutUs aboutUsData={aboutUsDataSpanish} />
-      <StandardEquipment standardEquipmentData={standardEquipmentDataSpanish} />
-      <Team />
-      {/* <div className="h-[50vh] flex justify-center items-center">
-        <span className="animate-bounce text-[22px] text-textPrimary">Coming Soon</span>
-      </div> */}
+      <AboutStoryHeader data={aboutPageDataEs.header} />
+      <AboutStorySplit data={aboutPageDataEs.split} />
+      <AboutStatsStrip data={aboutPageDataEs.stats} />
+      <AboutValuesGrid data={aboutPageDataEs.values} />
     </main>
   );
 }

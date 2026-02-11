@@ -1,10 +1,12 @@
-import Team from "@/components/team/Team";
 import React from "react";
-import { standardEquipmentData } from "@/utils/data/standardEquipments/data";
 import HeroBanner from "@/components/Hero/HeroBanner";
-import AboutUs from "@/components/AboutUs/AboutUs";
-import StandardEquipment from "@/components/standardEquipment/StandardEquipment";
-import { aboutUsData } from "@/utils/data/aboutUsData/data";
+import {
+  AboutStoryHeader,
+  AboutStorySplit,
+  AboutStatsStrip,
+  AboutValuesGrid,
+} from "@/components/AboutUsV2";
+import { aboutPageDataEn } from "@/utils/AboutV2Data/data";
 import { aboutPageMeta } from "@/utils/data/metaData/meta";
 import Script from "next/script";
 
@@ -60,11 +62,13 @@ export default function page() {
         }}
       />
       <main className="flex flex-col gap-20">
-        <HeroBanner heading={"About Us"} />
-        <AboutUs aboutUsData={aboutUsData} />
-        <StandardEquipment standardEquipmentData={standardEquipmentData} />
-        <Team />
-      </main>
+      <HeroBanner heading={"About Us"} />
+
+      <AboutStoryHeader data={aboutPageDataEn.header} />
+      <AboutStorySplit data={aboutPageDataEn.split} />
+      <AboutStatsStrip data={aboutPageDataEn.stats} />
+      <AboutValuesGrid data={aboutPageDataEn.values} />
+    </main>
     </>
   );
 }

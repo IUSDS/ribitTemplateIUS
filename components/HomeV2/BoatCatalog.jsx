@@ -19,6 +19,7 @@ import {
   ArrowUpRight,
   SlidersHorizontal,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 function BoatImage({ src, alt, className, comingSoonLabel }) {
   const [failed, setFailed] = useState(false);
@@ -50,6 +51,8 @@ function BoatImage({ src, alt, className, comingSoonLabel }) {
 }
 
 export default function BoatCatalog({ data }) {
+  const router = useRouter();
+
   const copy = data?.catalog;
   const seriesCopy = data?.series?.cards || {};
   const comingSoonLabel = copy?.common?.comingSoon || "Coming Soon";
@@ -183,7 +186,7 @@ export default function BoatCatalog({ data }) {
     <section className="py-24 bg-white scroll-mt-[120px]" id="catalog">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-medium text-center text-[#F41E1E] mb-6">
+          <h2 className="text-4xl md:text-5xl font-medium text-center text-[#0B204F] mb-6">
             {copy?.heading}
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">{copy?.subheading}</p>
@@ -356,7 +359,7 @@ export default function BoatCatalog({ data }) {
           />
 
           <div
-            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row overflow-hidden"
+            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] md:h-[90vh] flex flex-col md:flex-row overflow-hidden overflow-y-auto md:overflow-y-hidden"
             role="dialog"
             aria-modal="true"
             aria-label={selectedModel.name}
@@ -372,7 +375,8 @@ export default function BoatCatalog({ data }) {
             </button>
 
             {/* Image */}
-            <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-gray-100">
+           <div className="w-full md:w-1/2 h-64 md:h-full relative bg-gray-100 md:shrink-0">
+
               <BoatImage
                 src={selectedModel.imageUrl}
                 alt={selectedModel.name}
@@ -389,7 +393,8 @@ export default function BoatCatalog({ data }) {
             </div>
 
             {/* Details */}
-            <div className="w-full md:w-1/2 p-8 md:p-10 flex flex-col bg-white">
+            <div className="w-full md:w-1/2 p-8 md:p-10 md:pb-12 flex flex-col bg-white md:overflow-y-auto">
+
               <div className="hidden md:block mb-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#0B204F]/10 text-[#0B204F] text-xs font-bold uppercase tracking-wide mb-3 border border-gray-200">
                   {getSeriesLabel(selectedModel.seriesId)} {copy?.modal?.seriesSuffix}
@@ -432,10 +437,11 @@ export default function BoatCatalog({ data }) {
               </div>
 
               <div className="mt-auto flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100">
+
                 <button
                   onClick={() => {
                     closeModel();
-                    scrollTo("contact");
+                    router.push("/contactUs")
                   }}
                   className="flex-1 bg-[#F41E1E] hover:bg-[#F41E1E] text-white py-4 rounded-lg font-bold text-center transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
                   type="button"
@@ -446,7 +452,7 @@ export default function BoatCatalog({ data }) {
                 <button
                   onClick={() => {
                     closeModel();
-                    scrollTo("configure");
+                    router.push("/customizer")
                   }}
                   className="flex-1 border-2 border-gray-200 text-[#0B204F] hover:border-[#0B204F] hover:text-[#0B204F] py-4 rounded-lg font-bold text-center transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
                   type="button"

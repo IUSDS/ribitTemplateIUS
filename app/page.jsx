@@ -1,8 +1,8 @@
 import Hero from "@/components/Hero/Hero";
-import WhyRibit from "@/components/homeV2/WhyRibit";
-import SeriesSection from "@/components/homeV2/SeriesSection";
-import BoatCatalog from "@/components/homeV2/BoatCatalog";
-import DealerQuote from "@/components/homeV2/DealerQuote";
+import WhyRibit from "@/components/HomeV2/WhyRibit";
+import SeriesSection from "@/components/HomeV2/SeriesSection";
+import BoatCatalog from "@/components/HomeV2/BoatCatalog";
+import DealerQuote from "@/components/HomeV2/DealerQuote";
 import { homeV2Data } from "@/utils/HomeV2Data/data";
 import { heroData } from "@/utils/data/heroData/data";
 import { homePageMeta } from "@/utils/data/metaData/meta";
