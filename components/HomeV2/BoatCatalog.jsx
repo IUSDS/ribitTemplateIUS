@@ -1,0 +1,463 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ALL_MODELS,
+  BOAT_SERIES,
+  GLOBAL_MAX_LENGTH,
+  GLOBAL_MIN_LENGTH,
+  SERIES_TITLE_TO_ID,
+  getLengthValue,
+} from "./catalog/constants";
+import {
+  Ruler,
+  Anchor,
+  X,
+  CheckCircle,
+  Ship,
+  ArrowRight,
+  ArrowUpRight,
+  SlidersHorizontal,
+} from "lucide-react";
+
+function BoatImage({ src, alt, className, comingSoonLabel }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div
+        className={`w-full h-full flex items-center justify-center text-white font-normal tracking-wide ${
+          className || ""
+        }`}
+        style={{ background: "linear-gradient(135deg, #F41E1E 0%, #0B204F 100%)" }}
+        aria-label={`${alt} ${comingSoonLabel}`}
+      >
+        {comingSoonLabel}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export default function BoatCatalog({ data }) {
+  const copy = data?.catalog;
+  const seriesCopy = data?.series?.cards || {};
+  const comingSoonLabel = copy?.common?.comingSoon || "Coming Soon";
+
+  const categories = useMemo(() => {
+    const all = { id: "all", label: copy?.filters?.all || "All" };
+    const series = BOAT_SERIES.map((s) => ({
+      id: s.id,
+      label: seriesCopy[s.id]?.title || s.legacyTitle,
+    }));
+    return [all, ...series];
+  }, [copy, seriesCopy]);
+
+  const [activeSeriesId, setActiveSeriesId] = useState("all");
+  const [selectedModel, setSelectedModel] = useState(null);
+  const [lengthRange, setLengthRange] = useState([GLOBAL_MIN_LENGTH, GLOBAL_MAX_LENGTH]);
+
+  const closeBtnRef = useRef(null);
+
+  const filteredModels = useMemo(() => {
+    const filtered = ALL_MODELS.filter((model) => {
+      const len = getLengthValue(model.length);
+      const matchesSeries = activeSeriesId === "all" || model.seriesId === activeSeriesId;
+      const matchesLength = len >= lengthRange[0] && len <= lengthRange[1];
+      return matchesSeries && matchesLength;
+    });
+
+    return filtered.sort((a, b) => getLengthValue(a.length) - getLengthValue(b.length));
+  }, [activeSeriesId, lengthRange]);
+
+  const getSeriesLabel = (seriesId) => seriesCopy[seriesId]?.title || seriesId;
+  const getSeriesDescription = (seriesId) =>
+    seriesCopy[seriesId]?.description || copy?.modal?.defaultDescriptionPrefix || "";
+
+  // Lock body scroll + focus close button + ESC close
+  useEffect(() => {
+    if (!selectedModel) return;
+
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const t = window.setTimeout(() => closeBtnRef.current?.focus(), 0);
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedModel(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.clearTimeout(t);
+      document.body.style.overflow = prev || "unset";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedModel]);
+
+  // Listen for SeriesSection clicks (translation-safe)
+  useEffect(() => {
+    const handler = (e) => {
+      const detail = e?.detail;
+
+      let seriesId = null;
+
+      // New pattern: { seriesId }
+      if (detail && typeof detail === "object" && detail.seriesId) {
+        seriesId = String(detail.seriesId);
+      }
+
+      // Legacy pattern: string title (Classic/Sport/...)
+      if (!seriesId && typeof detail === "string") {
+        seriesId = SERIES_TITLE_TO_ID[detail] || null;
+      }
+
+      if (!seriesId) return;
+
+      setSelectedModel(null);
+      setActiveSeriesId(seriesId);
+    };
+
+    window.addEventListener("ribit:setCatalogCategory", handler);
+    return () => window.removeEventListener("ribit:setCatalogCategory", handler);
+  }, []);
+
+  const clampMinGap = 0.5;
+
+  const handleMinChange = (e) => {
+    const next = Math.min(Number(e.target.value), lengthRange[1] - clampMinGap);
+    setLengthRange([next, lengthRange[1]]);
+  };
+
+  const handleMaxChange = (e) => {
+    const next = Math.max(Number(e.target.value), lengthRange[0] + clampMinGap);
+    setLengthRange([lengthRange[0], next]);
+  };
+
+  const getPercent = (value) =>
+    Math.round(((value - GLOBAL_MIN_LENGTH) / (GLOBAL_MAX_LENGTH - GLOBAL_MIN_LENGTH)) * 100);
+
+  const resultsText = useMemo(() => {
+    const count = filteredModels.length;
+    const plural = count === 1 ? copy?.filters?.modelSingular : copy?.filters?.modelPlural;
+    let s = `${copy?.filters?.showing} ${count} ${plural}`;
+    if (activeSeriesId !== "all") {
+      s += ` ${copy?.filters?.in} ${getSeriesLabel(activeSeriesId)}`;
+    }
+    return s;
+  }, [filteredModels.length, activeSeriesId, copy, seriesCopy]);
+
+  const clearFilters = () => {
+    setActiveSeriesId("all");
+    setLengthRange([GLOBAL_MIN_LENGTH, GLOBAL_MAX_LENGTH]);
+  };
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const openModel = (model) => setSelectedModel(model);
+  const closeModel = () => setSelectedModel(null);
+
+  const modalDescription = (m) => {
+    if (m?.description) return m.description;
+
+    const seriesDesc = getSeriesDescription(m.seriesId);
+    const template = copy?.modal?.defaultDescriptionTemplate || "";
+    const rendered = template.replace("{model}", m.name);
+
+    return `${seriesDesc} ${rendered}`.trim();
+  };
+
+  return (
+    <section className="py-24 bg-white scroll-mt-[120px]" id="catalog">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-medium text-center text-[#F41E1E] mb-6">
+            {copy?.heading}
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{copy?.subheading}</p>
+        </div>
+
+        {/* Filters */}
+        <div className="max-w-4xl mx-auto mb-16 space-y-8">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap justify-center gap-3">
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setActiveSeriesId(c.id)}
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-sm border ${
+                  activeSeriesId === c.id
+                    ? "bg-[#F41E1E] border-[#F41E1E] text-white shadow-md transform scale-105"
+                    : "bg-white border-gray-200 text-[#0B204F] hover:bg-gray-50 hover:border-gray-300"
+                }`}
+                type="button"
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Length Filter Slider */}
+          <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 max-w-xl mx-auto shadow-inner">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-2 text-[#0B204F] font-bold">
+                <SlidersHorizontal className="w-5 h-5 text-[#F41E1E]" aria-hidden="true" />
+                <span>{copy?.filters?.filterByLength}</span>
+              </div>
+              <div className="text-sm font-mono bg-white px-3 py-1 rounded border border-gray-200 text-[#0B204F] font-bold shadow-sm">
+                {lengthRange[0].toFixed(1)}
+                {copy?.common?.unit} — {lengthRange[1].toFixed(1)}
+                {copy?.common?.unit}
+              </div>
+            </div>
+
+            <div className="relative h-6 flex items-center select-none" aria-label={copy?.filters?.filterByLength}>
+              <div className="absolute w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                <div
+                  className="absolute h-full bg-[#F41E1E]/80"
+                  style={{
+                    left: `${getPercent(lengthRange[0])}%`,
+                    width: `${getPercent(lengthRange[1]) - getPercent(lengthRange[0])}%`,
+                  }}
+                />
+              </div>
+
+              {/* Min */}
+              <input
+                type="range"
+                min={GLOBAL_MIN_LENGTH}
+                max={GLOBAL_MAX_LENGTH}
+                step={0.1}
+                value={lengthRange[0]}
+                onChange={handleMinChange}
+                aria-label="Min length"
+                className="absolute w-full h-full appearance-none bg-transparent pointer-events-none z-20
+                  [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#F41E1E] [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110
+                  [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#F41E1E] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-grab"
+              />
+
+              {/* Max */}
+              <input
+                type="range"
+                min={GLOBAL_MIN_LENGTH}
+                max={GLOBAL_MAX_LENGTH}
+                step={0.1}
+                value={lengthRange[1]}
+                onChange={handleMaxChange}
+                aria-label="Max length"
+                className="absolute w-full h-full appearance-none bg-transparent pointer-events-none z-20
+                  [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#F41E1E] [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110
+                  [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#F41E1E] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-grab"
+              />
+            </div>
+
+            <div className="flex justify-between mt-2 text-xs font-medium text-gray-400">
+              <span>
+                {GLOBAL_MIN_LENGTH}
+                {copy?.common?.unit}
+              </span>
+              <span>
+                {GLOBAL_MAX_LENGTH}
+                {copy?.common?.unit}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Results */}
+        <div className="mb-6 text-sm text-gray-500 font-medium">{resultsText}</div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          {filteredModels.map((model) => (
+            <div
+              key={model.id}
+              onClick={() => openModel(model)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") openModel(model);
+              }}
+              className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
+              aria-label={model.name}
+            >
+              {/* Image */}
+              <div className="relative h-48 overflow-hidden bg-gray-200">
+                <BoatImage
+                  src={model.imageUrl}
+                  alt={model.name}
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 opacity-95 group-hover:opacity-100"
+                  comingSoonLabel={comingSoonLabel}
+                />
+                <div className="absolute top-3 right-3 bg-[#0B204F]/90 backdrop-blur-sm text-white text-xs font-normal px-3 py-1 rounded-full uppercase tracking-wider shadow-sm z-10">
+                  {getSeriesLabel(model.seriesId)}
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B204F]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+
+              {/* Content */}
+              <div className="p-5 flex-grow flex flex-col">
+                <div className="flex justify-between items-start mb-4">
+                  <h3 className="text-2xl font-semibold text-[#0B204F] group-hover:text-[#F41E1E] transition-colors duration-300">
+                    {model.name}
+                  </h3>
+                  <div className="flex items-center text-gray-500 bg-gray-50 px-2.5 py-1 rounded-md border border-gray-100 group-hover:border-[#F41E1E]/20 transition-colors">
+                    <Ruler className="w-3.5 h-3.5 mr-1.5 text-[#F41E1E]" aria-hidden="true" />
+                    <span className="text-xs font-bold">{model.length}</span>
+                  </div>
+                </div>
+
+                <div className="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
+                  <span className="text-xs text-gray-400 font-bold uppercase tracking-wide group-hover:text-gray-600 transition-colors">
+                    {copy?.filters?.viewSpecs}
+                  </span>
+                  <div className="w-8 h-8 rounded-full bg-gray-50 text-gray-400 flex items-center justify-center group-hover:bg-[#F41E1E] group-hover:text-white transition-all duration-300 shadow-sm">
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300" aria-hidden="true" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Empty */}
+        {filteredModels.length === 0 && (
+          <div className="text-center py-20 bg-gray-50 rounded-2xl border border-dashed border-gray-200 mt-8">
+            <Anchor className="w-16 h-16 text-gray-300 mx-auto mb-4" aria-hidden="true" />
+            <h3 className="text-lg font-bold text-gray-900">{copy?.filters?.noBoatsTitle}</h3>
+            <p className="text-gray-500">{copy?.filters?.noBoatsDesc}</p>
+            <button onClick={clearFilters} className="mt-4 text-[#F41E1E] font-bold hover:underline" type="button">
+              {copy?.filters?.clearAll}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Modal */}
+      {selectedModel && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+          <button
+            className="absolute inset-0 bg-[#0B204F]/80 backdrop-blur-sm"
+            onClick={closeModel}
+            aria-label={copy?.modal?.closeLabel}
+            type="button"
+          />
+
+          <div
+            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedModel.name}
+          >
+            <button
+              ref={closeBtnRef}
+              onClick={closeModel}
+              className="absolute top-4 right-4 z-20 p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white md:text-gray-800 md:bg-gray-100 md:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
+              aria-label={copy?.modal?.closeLabel}
+              type="button"
+            >
+              <X className="w-6 h-6" aria-hidden="true" />
+            </button>
+
+            {/* Image */}
+            <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-gray-100">
+              <BoatImage
+                src={selectedModel.imageUrl}
+                alt={selectedModel.name}
+                className="w-full h-full object-cover"
+                comingSoonLabel={comingSoonLabel}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B204F]/80 to-transparent md:hidden" />
+              <div className="absolute bottom-6 left-6 text-white md:hidden">
+                <h3 className="text-3xl font-normal">{selectedModel.name}</h3>
+                <p className="opacity-90 font-medium">
+                  {getSeriesLabel(selectedModel.seriesId)} {copy?.modal?.seriesSuffix}
+                </p>
+              </div>
+            </div>
+
+            {/* Details */}
+            <div className="w-full md:w-1/2 p-8 md:p-10 flex flex-col bg-white">
+              <div className="hidden md:block mb-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#0B204F]/10 text-[#0B204F] text-xs font-bold uppercase tracking-wide mb-3 border border-gray-200">
+                  {getSeriesLabel(selectedModel.seriesId)} {copy?.modal?.seriesSuffix}
+                </span>
+                <h3 className="text-4xl font-normal text-[#0B204F] mb-1">{selectedModel.name}</h3>
+              </div>
+
+              <p className="text-gray-600 mb-8 leading-relaxed text-base">
+                {modalDescription(selectedModel)}
+              </p>
+
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center hover:border-[#0B204F]/20 transition-colors">
+                  <Ruler className="w-6 h-6 text-[#F41E1E] mb-2" aria-hidden="true" />
+                  <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+                    {copy?.modal?.lengthLabel}
+                  </span>
+                  <span className="text-xl font-bold text-[#0B204F]">{selectedModel.length}</span>
+                </div>
+
+                <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center hover:border-[#0B204F]/20 transition-colors">
+                  <Ship className="w-6 h-6 text-[#F41E1E] mb-2" aria-hidden="true" />
+                  <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+                    {copy?.modal?.seriesLabel}
+                  </span>
+                  <span className="text-xl font-bold text-[#0B204F]">{getSeriesLabel(selectedModel.seriesId)}</span>
+                </div>
+              </div>
+
+              <div className="space-y-4 mb-8">
+                <h4 className="font-bold text-[#0B204F]">{copy?.modal?.keyFeaturesTitle}</h4>
+                <ul className="space-y-2">
+                  {(copy?.modal?.keyFeatures || []).map((t) => (
+                    <li key={t} className="flex items-center gap-3 text-sm text-gray-600">
+                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" aria-hidden="true" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-auto flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100">
+                <button
+                  onClick={() => {
+                    closeModel();
+                    scrollTo("contact");
+                  }}
+                  className="flex-1 bg-[#F41E1E] hover:bg-[#F41E1E] text-white py-4 rounded-lg font-bold text-center transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
+                  type="button"
+                >
+                  {copy?.modal?.requestQuote} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  onClick={() => {
+                    closeModel();
+                    scrollTo("configure");
+                  }}
+                  className="flex-1 border-2 border-gray-200 text-[#0B204F] hover:border-[#0B204F] hover:text-[#0B204F] py-4 rounded-lg font-bold text-center transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
+                  type="button"
+                >
+                  {copy?.modal?.configure}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
