@@ -4,7 +4,7 @@ import Stripes from "./Stripes";
 import CustomizationOptions from "./CustomizationOptions";
 import Console from "./Console";
 import BuildPhotos from "./BuildPhotos";
-import Cushion from "./Cushion";
+import Cushion from "./CushionV2";
 
 /**
  * Services component.
