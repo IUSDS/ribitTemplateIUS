@@ -1,6 +1,7 @@
 |-- .env
 |-- .env.production
 |-- .gitignore
+|-- aboutUs.tsx
 |-- app
     |-- aboutUs
         |-- de
@@ -70,6 +71,12 @@
         |-- AboutUs2.jsx
         |-- AboutUsImg.jsx
         |-- Slogan.jsx
+    |-- AboutUsV2
+        |-- AboutStatsStrip.jsx
+        |-- AboutStoryHeader.jsx
+        |-- AboutStorySplit.jsx
+        |-- AboutValuesGrid.jsx
+        |-- index.js
     |-- blogs
         |-- BlogCard.jsx
         |-- BlogCardSuggestion.jsx
@@ -328,6 +335,8 @@
 |-- README.md
 |-- tailwind.config.mjs
 |-- utils
+    |-- AboutV2Data
+        |-- data.js
     |-- api-calls
         |-- calls.js
     |-- data

@@ -1,7 +1,7 @@
-import WhyRibit from "@/components/homeV2/WhyRibit";
-import SeriesSection from "@/components/homeV2/SeriesSection";
-import BoatCatalog from "@/components/homeV2/BoatCatalog";
-import DealerQuote from "@/components/homeV2/DealerQuote";
+import WhyRibit from "@/components/HomeV2/WhyRibit";
+import SeriesSection from "@/components/HomeV2/SeriesSection";
+import BoatCatalog from "@/components/HomeV2/BoatCatalog";
+import DealerQuote from "@/components/HomeV2/DealerQuote";
 import { homeV2DataSpanish } from "@/utils/HomeV2Data/data";
 import Hero from "@/components/Hero/Hero";
 // app/layout.js

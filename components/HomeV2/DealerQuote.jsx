@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { MapPin } from "lucide-react";
+import { sendContactEmailResend } from "@/utils/api-calls/calls";
 
 export default function DealerQuote({ data }) {
   const copy = data?.dealerQuote;
@@ -37,18 +38,33 @@ export default function DealerQuote({ data }) {
     setStatus("loading");
 
     try {
-      const res = await fetch("/api/resend/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          phone: formState.phone,
-          message: formState.message,
-        }),
-      });
+      // Reuse existing /api/resend/contact contract
+      // subject is required by the API route, so we derive a sensible one from existing copy (with fallback)
+      const subject =
+        formCopy?.emailSubject ||
+        formCopy?.subject ||
+        formCopy?.heading ||
+        "Dealer Quote Request";
 
-      if (!res.ok) {
+      // Phone is not part of the email template props, so we inject it into the message body.
+      const messageBodyParts = [];
+
+      if (formState.phone?.trim()) messageBodyParts.push(`Phone: ${formState.phone.trim()}`);
+      messageBodyParts.push(formState.message?.trim() || "No message provided.");
+
+      const payload = {
+        name: formState.name,
+        userEmail: formState.email, // IMPORTANT: API expects userEmail
+        subject,
+        message: messageBodyParts.join("\n\n"),
+      };
+
+      const res = await sendContactEmailResend(payload);
+
+      // More robust than `res.ok` because your route returns JSON (and does not set error HTTP status codes)
+      const isSuccess = Boolean(res && !res.error && (res.message === "success" || res.data));
+
+      if (!isSuccess) {
         setStatus("error");
         return;
       }
@@ -108,6 +124,7 @@ export default function DealerQuote({ data }) {
                   required
                   value={formState.name}
                   onChange={handleChange}
+                  disabled={status === "loading"}
                   className="w-full p-3 rounded bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F41E1E]"
                 />
                 <input
@@ -117,6 +134,7 @@ export default function DealerQuote({ data }) {
                   required
                   value={formState.email}
                   onChange={handleChange}
+                  disabled={status === "loading"}
                   className="w-full p-3 rounded bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F41E1E]"
                 />
               </div>
@@ -127,6 +145,7 @@ export default function DealerQuote({ data }) {
                 placeholder={formCopy?.placeholders?.phone}
                 value={formState.phone}
                 onChange={handleChange}
+                disabled={status === "loading"}
                 className="w-full p-3 rounded bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F41E1E]"
               />
 
@@ -136,6 +155,7 @@ export default function DealerQuote({ data }) {
                 rows={4}
                 value={formState.message}
                 onChange={handleChange}
+                disabled={status === "loading"}
                 className="w-full p-3 rounded bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] resize-none"
               />
 
