@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import AutoScrollRail from "@/components/services/v2/AutoScrollRail";
+import AutoScrollRail from "@/components/services/V2/AutoScrollRail";
 
 function RailCard({ img, alt, variant }) {
   const frame =
