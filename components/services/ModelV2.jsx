@@ -1,9 +1,9 @@
-import ValuePropsV2 from "@/components/services/v2/ValuePropsV2";
-import CustomizeEveryDetailV2 from "@/components/services/v2/CustomizeEveryDetailV2";
-import StylesRailV2 from "@/components/services/v2/StylesRailV2";
-import HowItWorksV2 from "@/components/services/v2/HowItWorksV2";
-import CushionV2 from "@/components/services/v2/CushionV2";
-import CtaV2 from "@/components/services/v2/CtaV2";
+import ValuePropsV2 from "@/components/services/V2/ValuePropsV2";
+import CustomizeEveryDetailV2 from "@/components/services/V2/CustomizeEveryDetailV2";
+import StylesRailV2 from "@/components/services/V2/StylesRailV2";
+import HowItWorksV2 from "@/components/services/V2/HowItWorksV2";
+import CushionV2 from "@/components/services/V2/CushionV2";
+import CtaV2 from "@/components/services/V2/CtaV2";
 
 export default function ModelV2({ servicesData }) {
   return (
