@@ -5,7 +5,7 @@ export default function AboutStatsStrip({ data }) {
         <div className="grid grid-cols-2 md:grid-cols-4 text-center divide-y md:divide-y-0 md:divide-x divide-slate-700">
           {(data?.items || []).map((s, idx) => (
             <div key={idx} className="p-6">
-              <div className="text-4xl font-extramedium text-[#F41E1E] mb-2">{s?.value}</div>
+              <div className="text-4xl font-extramedium text-white mb-2">{s?.value}</div>
               <div className="text-slate-300 text-sm font-semimedium uppercase tracking-wide">
                 {s?.label}
               </div>
