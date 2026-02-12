@@ -1,5 +1,6 @@
 import HeroBanner from "@/components/Hero/HeroBanner";
 import Services from "@/components/services/Services";
+import ModelV2 from "@/components/services/ModelV2";
 import { servicesDataSpanish } from "@/utils/data/services/data";
 import React from "react";
 
@@ -46,7 +47,7 @@ export default function page() {
   return (
     <main>
       <HeroBanner heading={"Nuestros Servicios"} />
-      <Services servicesData={servicesDataSpanish} />
+      <ModelV2 servicesData={servicesDataSpanish} />
     </main>
   );
 }

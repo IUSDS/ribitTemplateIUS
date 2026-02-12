@@ -1,9 +1,10 @@
 import HeroBanner from "@/components/Hero/HeroBanner";
 import Services from "@/components/services/Services";
 import { servicesPageMeta } from "@/utils/data/metaData/meta";
-import { servicesData } from "@/utils/data/services/data";
 import Script from "next/script";
 import React from "react";
+import ModelV2 from "@/components/services/ModelV2";
+import { servicesData } from "@/utils/data/services/data";
 
 export const metadata = {
   title: servicesPageMeta.title,
@@ -56,7 +57,7 @@ export default function page() {
       />
       <main>
         <HeroBanner heading={"Our Services"} />
-        <Services servicesData={servicesData} />
+        <ModelV2 servicesData={servicesData} />
       </main>
     </>
   );
