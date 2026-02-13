@@ -688,6 +688,8 @@ export const warrantyDataSpanish = {
 };
 
 // ---------- OTHER LOCALES (kept to avoid breaking routes; content mirrors English) ----------
-export const warrantyDataFrench = JSON.parse(JSON.stringify(warrantyData));
-export const warrantyDataGerman = JSON.parse(JSON.stringify(warrantyData));
-export const warrantyDataItalian = JSON.parse(JSON.stringify(warrantyData));
+// IMPORTANT: Do NOT JSON-clone warrantyData because it contains React elements (icons).
+// JSON cloning removes the element "type" and leaves a plain object -> crashes during prerender.
+export const warrantyDataFrench = warrantyData;
+export const warrantyDataGerman = warrantyData;
+export const warrantyDataItalian = warrantyData;
