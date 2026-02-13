@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty | RIB-IT Boats - USA and Canada Limited Warranty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #0A1628;
+            --navy-dark: #152238;
+            --navy-medium: #1E3A5F;
+            --blue-bright: #2196F3;
+            --blue-ocean: #0D7CB5;
+            --blue-electric: #00B4FF;
+            --gold-accent: #FFB800;
+            --white: #FFFFFF;
+            --gray-light: #F5F7FA;
+            --gray-medium: #E1E8ED;
+            --gray-text: #64748B;
+            --green-success: #10B981;
+            --orange-warning: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--navy-deep);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 65vh;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-medium) 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 180, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(255, 184, 0, 0.1) 0%, transparent 40%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(33, 150, 243, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--blue-ocean), var(--blue-electric));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 20px 60px rgba(33, 150, 243, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            color: var(--white);
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            animation: slideDown 1s ease-out;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .warranty-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        .warranty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--gold-accent);
+            border-radius: 50px;
+            color: var(--gold-accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .warranty-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 184, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .warranty-badge-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .section-white {
+            background: var(--white);
+        }
+
+        .section-gray {
+            background: var(--gray-light);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .intro-visual {
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, var(--blue-ocean), var(--navy-deep));
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(0, 180, 255, 0.2) 0%, transparent 40%);
+            animation: rotate 25s linear infinite;
+        }
+
+        .intro-visual-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 3rem;
+        }
+
+        .intro-visual-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .intro-visual h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .intro-visual p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .intro-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .intro-stat {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .intro-stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--gold-accent);
+            display: block;
+        }
+
+        .intro-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .intro-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .intro-box {
+            padding: 2.5rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(10, 22, 40, 0.08);
+            border-left: 4px solid var(--blue-ocean);
+            transition: all 0.3s ease;
+        }
+
+        .intro-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(10, 22, 40, 0.12);
+        }
+
+        .intro-box h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--navy-deep);
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .intro-box h2::before {
+            content: '✓';
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--blue-ocean), var(--blue-electric));
+            color: var(--white);
+            border-radius: 10px;
+            text-align: center;
+            line-height: 35px;
+            font-size: 1.5rem;
+        }
+
+        .intro-box p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--gray-text);
+        }
+
+        .intro-box p strong {
+            color: var(--navy-deep);
+            font-weight: 600;
+        }
+
+        .intro-highlight {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(13, 124, 181, 0.1), rgba(0, 180, 255, 0.05));
+            border-radius: 15px;
+            border-left: 4px solid var(--blue-ocean);
+            margin-top: 1rem;
+        }
+
+        .intro-highlight p {
+            color: var(--navy-deep);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .intro-feature {
+            padding: 1rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .intro-feature:hover {
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(10, 22, 40, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .intro-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--blue-ocean), var(--blue-electric));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .intro-feature-text {
+            font-size: 0.95rem;
+            color: var(--navy-deep);
+            font-weight: 500;
+        }
+
+        @media (max-width: 968px) {
+            .intro-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-visual {
+                min-height: 350px;
+            }
+
+            .intro-features {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Coverage Cards */
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .coverage-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 25px rgba(10, 22, 40, 0.08);
+            border-top: 4px solid var(--blue-ocean);
+            transition: all 0.3s ease;
+        }
+
+        .coverage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(10, 22, 40, 0.12);
+        }
+
+        .coverage-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--blue-ocean), var(--blue-electric));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .coverage-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy-deep);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .coverage-term {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gray-light);
+            color: var(--blue-ocean);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .coverage-term.commercial {
+            background: var(--orange-warning);
+            color: var(--white);
+        }
+
+        .coverage-description {
+            color: var(--gray-text);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--gray-light);
+            color: var(--blue-ocean);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--navy-deep);
+            letter-spacing: 0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Exclusions Section */
+        .exclusions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .exclusion-item {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--orange-warning);
+            box-shadow: 0 3px 15px rgba(10, 22, 40, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .exclusion-item:hover {
+            box-shadow: 0 5px 25px rgba(10, 22, 40, 0.1);
+            transform: translateX(5px);
+        }
+
+        .exclusion-question {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .exclusion-question::before {
+            content: '!';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--orange-warning);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .exclusion-answer {
+            color: var(--gray-text);
+            line-height: 1.7;
+            padding-left: 2rem;
+        }
+
+        /* Procedures Section */
+        .procedures-box {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(10, 22, 40, 0.08);
+            border: 2px solid var(--blue-ocean);
+        }
+
+        .procedures-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--navy-deep);
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .procedure-step {
+            padding: 1.5rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--green-success);
+        }
+
+        .procedure-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .procedure-step p {
+            color: var(--navy-deep);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .procedure-step strong {
+            color: var(--blue-ocean);
+            font-weight: 600;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-medium) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--white);
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.03em;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-link {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--blue-electric);
+            transform: scale(1.05);
+        }
+
+        /* Legal Section */
+        .legal-section {
+            background: var(--gray-light);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .legal-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--navy-deep);
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .legal-item {
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(10, 22, 40, 0.05);
+        }
+
+        .legal-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-question {
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .legal-answer {
+            color: var(--gray-text);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            border: 2px solid var(--orange-warning);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .warning-box h4 {
+            color: var(--orange-warning);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning-box h4::before {
+            content: '⚠';
+            font-size: 1.5rem;
+        }
+
+        .warning-box p {
+            color: var(--navy-deep);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 40vh;
+            }
+
+            .coverage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+            }
+
+            .intro-box {
+                padding: 2rem;
+            }
+
+            .procedures-box {
+                padding: 2rem;
+            }
+
+            .contact-box {
+                padding: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">🛡️</div>
+            <h1>WARRANTY</h1>
+            <p class="hero-subtitle">USA and Canada Limited Warranty</p>
+            <div class="warranty-badges">
+                <div class="warranty-badge">
+                    <span class="warranty-badge-icon">⭐</span>
+                    5-Year Coverage
+                </div>
+                <div class="warranty-badge">
+                    <span class="warranty-badge-icon">🔧</span>
+                    Nationwide Service
+                </div>
+                <div class="warranty-badge">
+                    <span class="warranty-badge-icon">✓</span>
+                    Transferable
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="section section-white">
+        <div class="intro-section">
+            <div class="intro-wrapper">
+                <div class="intro-visual">
+                    <div class="intro-visual-content">
+                        <div class="intro-visual-icon">🚤</div>
+                        <h3>Protected</h3>
+                        <p>Your Investment is Our Priority</p>
+                        <div class="intro-stats">
+                            <div class="intro-stat">
+                                <span class="intro-stat-value">5</span>
+                                <span class="intro-stat-label">Years Coverage</span>
+                            </div>
+                            <div class="intro-stat">
+                                <span class="intro-stat-value">7</span>
+                                <span class="intro-stat-label">Year Motors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intro-content">
+                    <div class="intro-box">
+                        <h2>Registration & Eligibility</h2>
+                        <p>This warranty applies to the original purchaser in the U.S.A. or Canada who registers the boat within 60 days of purchase. Boats purchased directly from RIB-IT are automatically registered.</p>
+                        
+                        <div class="intro-features">
+                            <div class="intro-feature">
+                                <div class="intro-feature-icon">✓</div>
+                                <div class="intro-feature-text">Auto-registered purchases</div>
+                            </div>
+                            <div class="intro-feature">
+                                <div class="intro-feature-icon">📝</div>
+                                <div class="intro-feature-text">60-day registration window</div>
+                            </div>
+                            <div class="intro-feature">
+                                <div class="intro-feature-icon">🔄</div>
+                                <div class="intro-feature-text">Transferable warranty</div>
+                            </div>
+                            <div class="intro-feature">
+                                <div class="intro-feature-icon">🌎</div>
+                                <div class="intro-feature-text">USA & Canada coverage</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intro-box">
+                        <h2>Warranty Transfer</h2>
+                        <p>The warranty is transferable if the original purchase was registered and RIB-IT receives written notice, including the Hull Identification Number (HIN), within 30 days of transfer.</p>
+                        
+                        <div class="intro-highlight">
+                            <p><strong>Important:</strong> Warranty terms vary by material type. See coverage details below for specific information about hulls, motors, Hypalon tubing, and accessories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Coverage Details</span>
+                <h2 class="section-title">What's Covered</h2>
+                <p class="section-description">
+                    Comprehensive warranty coverage for your RIB-IT boat components and materials.
+                </p>
+            </div>
+
+            <div class="coverage-grid">
+                <div class="coverage-card">
+                    <div class="coverage-icon">🚤</div>
+                    <h3>Hulls</h3>
+                    <div class="coverage-term">5 Years Recreational</div>
+                    <div class="coverage-term commercial">1 Year Commercial</div>
+                    <p class="coverage-description">Aluminum hulls and superstructures are covered against defects in material and workmanship for 5 years recreational use or 1 year commercial use.</p>
+                </div>
+
+                <div class="coverage-card">
+                    <div class="coverage-icon">⚡</div>
+                    <h3>Outboard Motors</h3>
+                    <div class="coverage-term">7 Years Warranty</div>
+                    <p class="coverage-description">All outboard motors come with a comprehensive 7-year manufacturer's warranty for your peace of mind.</p>
+                </div>
+
+                <div class="coverage-card">
+                    <div class="coverage-icon">🎯</div>
+                    <h3>Hypalon Tubing</h3>
+                    <div class="coverage-term">5 Years Recreational</div>
+                    <div class="coverage-term commercial">1 Year Commercial</div>
+                    <p class="coverage-description">Premium Hypalon buoyancy tubes are warranted for 5 years recreational or 1 year commercial use against material and workmanship defects.</p>
+                </div>
+
+                <div class="coverage-card">
+                    <div class="coverage-icon">🔧</div>
+                    <h3>Parts & Accessories</h3>
+                    <div class="coverage-term">1 Year</div>
+                    <p class="coverage-description">RIB-IT parts, attachments, accessories, and electrical components are warranted for one year from the original purchase date.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Important Notice</h4>
+                <p>If RIB-IT determines that a buoyancy tube or seam (excluding color) is defective in material or workmanship during years 1–5, a replacement hull or tube may be offered at a discount from current MSRP. All warranty determinations are made by RIB-IT after inspection by an authorized service center and at its sole discretion.</p>
+            </div>
+
+            <div class="warning-box">
+                <h4>Warranty Void Condition</h4>
+                <p>This warranty is void if the Hull Identification Number (HIN) plate is altered, defaced, or removed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusions Section -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Important Information</span>
+                <h2 class="section-title">Exclusions from This Warranty</h2>
+                <p class="section-description">
+                    Understanding what is not covered helps you maintain your RIB properly and avoid voiding your warranty.
+                </p>
+            </div>
+
+            <div class="exclusions-grid">
+                <div class="exclusion-item">
+                    <div class="exclusion-question">Which components and accessories are not covered?</div>
+                    <div class="exclusion-answer">Outboard engines, transmissions, generators, air conditioning, antifouling paint, and all non-RIB-IT components; refer to their separate manufacturer warranties.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What counts as misuse, abuse, or negligence?</div>
+                    <div class="exclusion-answer">Improper docking, beaching, towing, collision, puncture, fire, theft, abrasion, or over/under inflation, including resulting internal baffle damage.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What causes seam separation?</div>
+                    <div class="exclusion-answer">Excessive heat or prolonged UV exposure.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What leads to seam and baffle damage?</div>
+                    <div class="exclusion-answer">Overinflation, incorrect inflation devices, or improper chamber fill sequence.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What happens if the engine exceeds the capacity plate limit?</div>
+                    <div class="exclusion-answer">Installing or operating an engine exceeding the rated capacity voids coverage.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What type of usage voids the warranty?</div>
+                    <div class="exclusion-answer">Competition, charter, fleet, or rental operation voids coverage.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What is the warranty limit for commercial use?</div>
+                    <div class="exclusion-answer">Commercial use is limited to a one (1) year warranty term.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">Who can perform warranty repairs?</div>
+                    <div class="exclusion-answer">Only the Manufacturer or an approved repair center may perform covered repairs.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What natural events are not covered?</div>
+                    <div class="exclusion-answer">Acts of God, including abnormal water, wind, or severe weather conditions.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What improper handling can cause damage?</div>
+                    <div class="exclusion-answer">Improper trailering, lifting, cradling, or davit use.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What modifications void the warranty?</div>
+                    <div class="exclusion-answer">Alterations or tampering, including transom changes or incorrect engine shaft installation.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What environmental conditions cause damage?</div>
+                    <div class="exclusion-answer">Corrosive water, airborne fallout, chemicals, acid rain, hail, windstorm, or lightning exposure.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What maintenance failures lead to damage?</div>
+                    <div class="exclusion-answer">Lack of maintenance, improper assembly, or sustained over/under inflation.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What wear and tear is not covered?</div>
+                    <div class="exclusion-answer">Normal wear, fading, dulling, blistering, aging, or impact-related spider cracking.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">Are costs due to loss of use covered?</div>
+                    <div class="exclusion-answer">Transportation, freight, rigging, de-rigging, and loss-of-use costs are excluded.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">Are incidental damages covered?</div>
+                    <div class="exclusion-answer">Consequential, incidental, punitive, indirect, or contingent damages are excluded.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What moisture-related damage is not covered?</div>
+                    <div class="exclusion-answer">Moisture damage from failure to maintain protective coatings on wood or composites.</div>
+                </div>
+
+                <div class="exclusion-item">
+                    <div class="exclusion-question">What cleaning products void the warranty?</div>
+                    <div class="exclusion-answer">Strong detergents or silicone-based products applied to buoyancy tubes void coverage.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Procedures Section -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How to File</span>
+                <h2 class="section-title">Procedures for Warranty Claims</h2>
+                <p class="section-description">
+                    Follow these steps to ensure your warranty claim is processed efficiently.
+                </p>
+            </div>
+
+            <div class="procedures-box">
+                <h3>Filing a Warranty Claim</h3>
+                
+                <div class="procedure-step">
+                    <p><strong>Step 1: Contact Within 30 Days</strong><br>
+                    You must contact your nearest RIB-IT service center within 30 days of discovering a claimed defect to remain eligible for warranty consideration.</p>
+                </div>
+
+                <div class="procedure-step">
+                    <p><strong>Step 2: Provide Access for Inspection</strong><br>
+                    The owner must provide RIB-IT reasonable access and opportunity to repair. Claims must be made by delivering the boat or defective part, with proof of purchase, to an authorized RIB-IT service center during normal business hours.</p>
+                </div>
+
+                <div class="procedure-step">
+                    <p><strong>Step 3: Alternative Arrangements</strong><br>
+                    If delivery is not possible, written notice must be provided to RIB-IT, and inspection will be arranged. The purchaser is responsible for transportation and related costs. Non-covered service costs are the purchaser's responsibility.</p>
+                </div>
+
+                <div class="procedure-step">
+                    <p><strong>Important:</strong> Do not ship products directly to RIB-IT unless requested.</p>
+                </div>
+
+                <div class="procedure-step">
+                    <p><strong>RIB-IT's Resolution Options</strong><br>
+                    RIB-IT's sole obligation is, at its option, to repair, replace with new or certified remanufactured parts, refund the purchase price, or offer a prorated credit toward a comparable replacement if deemed non-repairable.</p>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>Get Warranty Service</h3>
+                <p>For service locations and warranty assistance, contact us through any of these methods:</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <a href="tel:+18008818512" class="contact-link">(800) 881-8512</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <a href="https://ribitboats.com" class="contact-link">ribitboats.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <a href="mailto:sales@ribitboats.com?subject=warranty" class="contact-link">sales@ribitboats.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Section -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Legal Terms</span>
+                <h2 class="section-title">Limitation of Liability</h2>
+                <p class="section-description">
+                    Important legal information about this warranty and your rights.
+                </p>
+            </div>
+
+            <div class="legal-section">
+                <h3>Other Important Information</h3>
+
+                <div class="legal-item">
+                    <div class="legal-question">What is the only warranty given by RIB-IT?</div>
+                    <div class="legal-answer">This written warranty is the only warranty provided by RIB-IT; no other warranties are authorized.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">Are there any implied warranties?</div>
+                    <div class="legal-answer">Implied warranties, including merchantability and fitness for a particular purpose, are limited to the express warranties above; some states may not permit such limitations.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What is RIB-IT's sole obligation under this warranty?</div>
+                    <div class="legal-answer">RIB-IT's sole obligation is repair or replacement as provided herein, which is your exclusive remedy.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What is the maximum obligation for a claim?</div>
+                    <div class="legal-answer">RIB-IT's liability shall not exceed the purchase price of the product or specific part at issue.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">Does RIB-IT cover incidental or consequential damages?</div>
+                    <div class="legal-answer">Consequential, incidental, punitive, indirect, or contingent damages are expressly excluded.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">Do state or province laws affect these limitations?</div>
+                    <div class="legal-answer">Some states or provinces do not allow warranty duration limits or damage exclusions; these limitations may not apply.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What legal rights do consumers have?</div>
+                    <div class="legal-answer">This warranty provides specific legal rights, which vary by state or province.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">Can RIB-IT change the design of its boats?</div>
+                    <div class="legal-answer">RIB-IT may change design or materials without obligation to modify previously manufactured or sold units.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What is RIB-IT's full obligation regarding its boats?</div>
+                    <div class="legal-answer">RIB-IT's entire obligation is limited to this written warranty, except as otherwise required by law.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">Can dealers or others make warranties on behalf of RIB-IT?</div>
+                    <div class="legal-answer">No dealer or other person is authorized to assume additional warranty or liability on RIB-IT's behalf.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What does the Federal Boat Safety Act of 1971 require?</div>
+                    <div class="legal-answer">Manufacturers are required to notify first purchasers of qualifying defects.</div>
+                </div>
+
+                <div class="legal-item">
+                    <div class="legal-question">What happens if a purchaser does not register their boat?</div>
+                    <div class="legal-answer">Failure to complete online registration constitutes waiver of the right to defect notification.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.coverage-card, .exclusion-item, .procedure-step, .legal-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
