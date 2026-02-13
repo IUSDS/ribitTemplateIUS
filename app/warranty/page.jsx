@@ -5,6 +5,7 @@ import { warrantyData } from "@/utils/data/warranty/data";
 import Script from "next/script";
 import React from "react";
 import { ToastContainer } from "react-toastify";
+import WarrantyV2 from "@/components/WarrantyV2/WarrantyV2";
 
 export const metadata = {
   title: warrantyPageMeta.title,
@@ -57,7 +58,7 @@ export default function page() {
       />
       <main>
         <HeroBanner heading="Warranty" buttonText={"Register Your Boat"} buttonLink={"#warranty-form"} buttonOnlyDesktop={false} />
-        <Warranty warrantyData={warrantyData} />
+        <WarrantyV2 data={warrantyData} />;
         <ToastContainer
           position="top-center"
           autoClose={60000}

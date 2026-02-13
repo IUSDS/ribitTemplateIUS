@@ -2,6 +2,8 @@ import HeroBanner from "@/components/Hero/HeroBanner";
 import Warranty from "@/components/warranty/Warranty";
 import { warrantyDataSpanish } from "@/utils/data/warranty/data";
 import React from "react";
+import WarrantyV2 from "@/components/WarrantyV2/WarrantyV2";
+import { ToastContainer } from "react-toastify";
 
 export const metadata = {
   title: "Garantía | Rib-It Boats",
@@ -46,7 +48,20 @@ export default function page() {
   return (
     <main>
       <HeroBanner heading="Garantía" />
-      <Warranty warrantyData={warrantyDataSpanish} />
+      <WarrantyV2 data={warrantyDataSpanish} />
+       <ToastContainer
+        position="top-center"
+        autoClose={60000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        limit={2}
+      />
     </main>
   );
 }
