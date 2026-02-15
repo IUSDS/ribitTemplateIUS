@@ -876,7 +876,315 @@ export const blogsDataEnglish = {
       </div>
     </>
   ),
-},
+  },
+  ribitBlog4: {
+    tags: ["rib"],
+    slug: "ribitBlog4",
+    heading: "The Rise of Performance RIBs in Modern Boating",
+    subHeading: "A Day on the Water with RIB-IT Boats",
+    coverImage: "/images/blogs/blog4-cover.webp",
+    bannerImage: "/images/blogs/blog4-inside.webp",
+    date: "February 15, 2026",
+    authorDescription: "Expert Boating Enthusiasts",
+    author: "RIB-IT Team",
+    authorImg: "",
+    SeoTitle:
+      "The Rise of Performance RIBs: Hybrid & Aluminum Hull Boats for Modern Boating",
+    SeoDescription:
+      "Discover the evolution of performance RIBs with RIB-IT Boats. From hybrid and aluminum-hull designs to offshore-ready stability, speed, and comfort, modern RIBs deliver unmatched reliability for recreational and commercial boaters. Explore durable, versatile vessels engineered for saltwater environments and long-term performance.",
+    content: (
+      <>
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Modern boating has changed. Today’s boaters expect more than basic
+            transportation across the water, they want speed, stability, comfort,
+            and confidence in every condition. That shift is exactly why
+            performance RIBs have surged in popularity over the last decade.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            At the center of this movement is{" "}
+            <a href="/" className="font-semibold">
+              RIB-IT Boats
+            </a>
+            , a U.S.-based builder redefining what high-performance RIB boats can
+            deliver. Known for precision construction and uncompromising
+            materials, RIB-IT specializes in hybrid and aluminum-hull designs
+            that meet the needs of serious boaters, families, and commercial
+            operators alike.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Curious what sets RIB-IT Boats apart?{" "}
+            <a href="/" className="font-semibold">
+              Learn more about the company
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            From Utility Craft to Refined Performance
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Rigid Inflatable Boats (RIBs) were originally built for demanding
+            roles, military operations, rescue missions, and marine patrol. Their
+            stability, buoyancy, and reliability made them indispensable.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Today, that same foundation supports a new generation of
+            performance-driven vessels. Modern RIBs combine offshore capability
+            with sleek design and upgraded comfort. They are just as comfortable
+            running coastal waters as they are heading offshore for adventure.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            For boaters navigating the Gulf Coast or Florida’s saltwater
+            environments, this evolution matters. Conditions can change quickly,
+            and having a hull that performs smoothly in chop while maintaining
+            stability at speed makes all the difference.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explore vessels built for modern conditions.{" "}
+            <a href="/models" className="font-semibold">
+              View available models
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Precision Engineering Without Compromise
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            What distinguishes RIB-IT Boats is a clear commitment to engineering
+            discipline. Every boat is built with long-term performance in mind,
+            not short-term cost savings.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            The use of marine-grade aluminum hull construction enhances durability
+            and corrosion resistance, critical for saltwater boating. Aluminum
+            offers structural strength without excessive weight, improving both
+            fuel efficiency and ride quality.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            This focus on materials and craftsmanship ensures each vessel is truly
+            built for durability. Whether used recreationally or commercially,
+            these boats are designed to withstand years of demanding use with
+            reduced maintenance concerns.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            See how thoughtful engineering translates to real-world reliability.{" "}
+            <a href="/services" className="font-semibold">
+              Learn about our services
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            The Power of Hybrid RIB Design
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            One of the most important developments in modern boating is the rise
+            of hybrid RIB design. By combining a rigid aluminum hull with
+            inflatable tubes, hybrid RIB boats deliver the best of both worlds.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            The rigid hull provides speed and directional control. The inflatable
+            collar adds buoyancy, shock absorption, and added safety. Together,
+            they create a ride that feels secure, balanced, and responsive—even
+            in challenging water conditions.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            For families, this means confidence on the water. For experienced
+            boaters, it means performance without compromise. Hybrid RIBs are
+            increasingly chosen by those who want versatility—whether cruising
+            the coast, heading out for water sports, or exploring new destinations.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Find a hybrid model that fits your lifestyle.{" "}
+            <a href="/models" className="font-semibold">
+              Browse the lineup
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Built for Adventure and Professional Demands
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Performance RIBs are not limited to recreation. Their strength and
+            stability also make them ideal for commercial applications. From dive
+            operators to marine security teams, operators rely on vessels that can
+            handle heavy use while maintaining consistent performance.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            RIB-IT builds boats that serve both roles seamlessly. Durable aluminum
+            hulls reduce the risk of structural fatigue common in other materials.
+            This translates to fewer repairs and lower long-term ownership costs—an
+            important advantage for commercial fleets and private owners alike.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            For boaters who enjoy diving trips, island hopping, or extended coastal
+            runs, reliability is not optional—it’s essential. Offshore performance,
+            responsive handling, and passenger stability define the experience.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Need a vessel you can count on?{" "}
+            <a href="/contactUs" className="font-semibold">
+              Contact RIB-IT Boats
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Designed for Saltwater Environments
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Saltwater boating demands resilience. Heat, humidity, and constant
+            exposure to corrosive conditions can take a toll on poorly constructed
+            vessels.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            RIB-IT aluminum hull RIBs are engineered specifically with these
+            realities in mind. The combination of marine-grade aluminum and
+            reinforced inflatable tubes ensures strength in shallow bays, open Gulf
+            waters, and everything in between.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            This makes them especially well-suited for Florida and Gulf Coast
+            boaters who expect year-round performance without constant upkeep.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explore coverage built for long-term confidence.{" "}
+            <a href="/warranty" className="font-semibold">
+              View warranty details
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Why Performance RIBs Continue to Grow in Popularity
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Modern boat buyers want efficiency, safety, and versatility.
+            Performance RIB boats deliver all three.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            They are lighter than many traditional fiberglass vessels, often
+            faster per horsepower, and designed to handle rougher water with less
+            impact on passengers. Their inflatable collars add stability at rest,
+            making them ideal for families and water-based activities.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            At the same time, aluminum hull construction reduces maintenance
+            demands and extends the lifespan of the vessel. For many owners, this
+            balance of strength and practicality makes RIBs a smart long-term
+            investment.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Ready to make your next move?{" "}
+            <a href="/financing" className="font-semibold">
+              Explore financing options
+            </a>
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            A Long-Term Leader in Hybrid RIB Manufacturing
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            As more boaters discover the advantages of hybrid and aluminum-hull
+            RIBs, the importance of experienced builders becomes clear.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            RIB-IT Boats continues to lead by focusing on precision fabrication,
+            structural integrity, and customer support. Every vessel reflects a
+            commitment to safety, performance, and durability—values that matter
+            whether you’re buying your first RIB or expanding a commercial fleet.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Performance RIBs are no longer niche utility craft. They represent the
+            future of versatile, capable boating, where speed meets stability and
+            adventure meets refinement.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explore the full lineup, learn about the engineering approach, and see
+            why RIB-IT Boats is setting the standard for modern performance on the
+            water.{" "}
+            <a href="/models" className="font-semibold">
+              View models
+            </a>
+            ,{" "}
+            <a href="/services" className="font-semibold">
+              learn about services
+            </a>
+            , and{" "}
+            <a href="/contactUs" className="font-semibold">
+              connect with the team
+            </a>
+            .
+          </p>
+        </div>
+      </>
+    ),
+  },
 
 };
 
@@ -1788,6 +2096,332 @@ export const blogsDataSpanish = {
       </div>
     </>
   ),
-},
+  },
+  ribitBlog4: {
+    tags: ["rib"],
+    slug: "ribitBlog4",
+    heading: "El auge de los RIB de alto rendimiento en la navegación moderna",
+    subHeading: "Un Día en el Agua con los Barcos RIB-IT",
+    coverImage: "/images/blogs/blog4-cover.webp",
+    bannerImage: "/images/blogs/blog4-inside.webp",
+    date: "15 de febrero de 2026",
+    author: "Equipo RIB-IT",
+    authorImg: "",
+    SeoTitle:
+      "El auge de los RIB de alto rendimiento: barcos híbridos y de casco de aluminio para la navegación moderna",
+    SeoDescription:
+      "Descubre la evolución de los RIB de alto rendimiento con RIB-IT Boats. Desde diseños híbridos y de casco de aluminio hasta estabilidad, velocidad y confort listos para alta mar, los RIB modernos ofrecen una fiabilidad excepcional para navegantes recreativos y operadores comerciales. Explora embarcaciones duraderas y versátiles, diseñadas para entornos de agua salada y rendimiento a largo plazo.",
+    content: (
+      <>
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            La navegación moderna ha cambiado. Hoy, los navegantes esperan más que
+            un simple medio para desplazarse sobre el agua; buscan velocidad,
+            estabilidad, comodidad y confianza en cualquier condición. Ese cambio
+            es exactamente la razón por la que los RIB de alto rendimiento han
+            aumentado su popularidad durante la última década.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            En el centro de este movimiento está{" "}
+            <a href="/" className="font-semibold">
+              RIB-IT Boats
+            </a>
+            , un fabricante con sede en EE. UU. que está redefiniendo lo que pueden
+            ofrecer los RIB de alto rendimiento. Conocido por su construcción de
+            precisión y materiales sin concesiones, RIB-IT se especializa en
+            diseños híbridos y de casco de aluminio que satisfacen las necesidades
+            de navegantes exigentes, familias y operadores comerciales.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            ¿Tienes curiosidad por saber qué diferencia a RIB-IT Boats?{" "}
+            <a href="/" className="font-semibold">
+              Conoce más sobre la empresa
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            De embarcación utilitaria a rendimiento refinado
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Los botes inflables rígidos (RIB) se construyeron originalmente para
+            funciones exigentes; operaciones militares, misiones de rescate y
+            patrullaje marítimo. Su estabilidad, flotabilidad y fiabilidad los
+            hicieron indispensables.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Hoy, esa misma base sostiene a una nueva generación de embarcaciones
+            orientadas al rendimiento. Los RIB modernos combinan capacidad offshore
+            con un diseño más estilizado y mayor confort. Se sienten igual de
+            cómodos en aguas costeras como mar adentro en busca de aventura.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Para los navegantes del Golfo y de los entornos de agua salada de
+            Florida, esta evolución importa. Las condiciones pueden cambiar
+            rápidamente, y contar con un casco que navegue suave en oleaje mientras
+            mantiene estabilidad a velocidad marca toda la diferencia.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explora embarcaciones hechas para condiciones modernas;{" "}
+            <a href="/models" className="font-semibold">
+              ver modelos disponibles
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Ingeniería de precisión sin concesiones
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Lo que distingue a RIB-IT Boats es un compromiso claro con la disciplina
+            de ingeniería. Cada barco se construye pensando en rendimiento a largo
+            plazo, no en ahorros de corto plazo.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            El uso de construcción de casco de aluminio de grado marino mejora la
+            durabilidad y la resistencia a la corrosión; algo crítico para la
+            navegación en agua salada. El aluminio ofrece fortaleza estructural sin
+            un peso excesivo, mejorando tanto la eficiencia de combustible como la
+            calidad de navegación.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Este enfoque en materiales y fabricación asegura que cada embarcación
+            esté realmente hecha para durar. Ya sea para uso recreativo o
+            comercial, estos barcos están diseñados para soportar años de uso
+            exigente con menos preocupaciones de mantenimiento.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Mira cómo la ingeniería se traduce en confiabilidad real;{" "}
+            <a href="/services" className="font-semibold">
+              conoce nuestros servicios
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            El poder del diseño RIB híbrido
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Uno de los desarrollos más importantes en la navegación moderna es el
+            auge del diseño RIB híbrido. Al combinar un casco rígido de aluminio
+            con tubos inflables, los RIB híbridos ofrecen lo mejor de ambos mundos.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            El casco rígido aporta velocidad y control direccional. El collar
+            inflable agrega flotabilidad, absorción de impactos y seguridad
+            adicional. Juntos, crean una navegación que se siente segura,
+            equilibrada y sensible; incluso en condiciones difíciles.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Para las familias, esto significa confianza en el agua. Para navegantes
+            con experiencia, significa rendimiento sin compromisos. Cada vez más,
+            los RIB híbridos son elegidos por quienes buscan versatilidad; ya sea
+            para recorrer la costa, practicar deportes acuáticos o explorar nuevos
+            destinos.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Encuentra un modelo híbrido que se ajuste a tu estilo;{" "}
+            <a href="/models" className="font-semibold">
+              explorar la línea
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Hechos para la aventura y las exigencias profesionales
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Los RIB de alto rendimiento no se limitan a la recreación. Su
+            resistencia y estabilidad también los hacen ideales para aplicaciones
+            comerciales. Desde operadores de buceo hasta equipos de seguridad
+            marítima, los operadores dependen de embarcaciones que soporten un uso
+            intensivo manteniendo un rendimiento constante.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            RIB-IT fabrica barcos que cumplen ambos roles sin esfuerzo. Los cascos
+            de aluminio duraderos reducen el riesgo de fatiga estructural común en
+            otros materiales. Esto se traduce en menos reparaciones y menores
+            costos a largo plazo; una ventaja importante para flotas comerciales y
+            propietarios privados.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Para quienes disfrutan salidas de buceo, recorridos entre islas o
+            travesías costeras prolongadas, la fiabilidad no es opcional; es
+            esencial. El rendimiento offshore, el manejo sensible y la estabilidad
+            para los pasajeros definen la experiencia.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            ¿Necesitas una embarcación en la que puedas confiar?{" "}
+            <a href="/contactUs" className="font-semibold">
+              Contacta a RIB-IT Boats
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Diseñados para entornos de agua salada
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            La navegación en agua salada exige resistencia. El calor, la humedad y
+            la exposición constante a condiciones corrosivas pueden afectar a
+            embarcaciones mal construidas.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Los RIB de casco de aluminio de RIB-IT están diseñados específicamente
+            para esta realidad. La combinación de aluminio de grado marino y tubos
+            inflables reforzados garantiza fuerza en bahías poco profundas, en
+            aguas abiertas del Golfo y en todo lo intermedio.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Esto los hace especialmente adecuados para navegantes de Florida y de
+            la Costa del Golfo que esperan rendimiento durante todo el año sin
+            mantenimiento constante.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explora cobertura pensada para confianza a largo plazo;{" "}
+            <a href="/warranty" className="font-semibold">
+              ver detalles de garantía
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Por qué los RIB de alto rendimiento siguen ganando popularidad
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Los compradores modernos buscan eficiencia, seguridad y versatilidad.
+            Los RIB de alto rendimiento ofrecen las tres.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Son más ligeros que muchas embarcaciones tradicionales de fibra de
+            vidrio, a menudo más rápidos por caballo de fuerza, y están diseñados
+            para manejar mar más movido con menor impacto para los pasajeros. Sus
+            collares inflables aportan estabilidad en reposo, lo que los hace
+            ideales para familias y actividades acuáticas.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Al mismo tiempo, la construcción de casco de aluminio reduce el
+            mantenimiento y extiende la vida útil de la embarcación. Para muchos
+            propietarios, este equilibrio entre fortaleza y practicidad convierte a
+            los RIB en una inversión inteligente a largo plazo.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            ¿Listo para tu siguiente paso?{" "}
+            <a href="/financing" className="font-semibold">
+              Explorar opciones de financiamiento
+            </a>
+            .
+          </p>
+        </div>
+
+        <div
+          style={{ maxWidth: "900px" }}
+          className="flex flex-col justify-center items-center w-full gap-5"
+        >
+          <h2 className="text-primary2 text-[28px] font-medium text-center">
+            Un líder a largo plazo en la fabricación de RIB híbridos
+          </h2>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            A medida que más navegantes descubren las ventajas de los RIB híbridos
+            y de casco de aluminio, se vuelve evidente la importancia de
+            fabricantes con experiencia.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            RIB-IT Boats continúa liderando al enfocarse en fabricación de
+            precisión, integridad estructural y soporte al cliente. Cada embarcación
+            refleja un compromiso con la seguridad, el rendimiento y la
+            durabilidad; valores que importan tanto si compras tu primer RIB como si
+            amplías una flota comercial.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Los RIB de alto rendimiento ya no son embarcaciones utilitarias de
+            nicho. Representan el futuro de una navegación versátil y capaz; donde
+            la velocidad se une con la estabilidad y la aventura se une con el
+            refinamiento.
+          </p>
+
+          <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+            Explora la línea completa, conoce el enfoque de ingeniería y descubre
+            por qué RIB-IT Boats está marcando el estándar del rendimiento moderno
+            en el agua.{" "}
+            <a href="/models" className="font-semibold">
+              Ver modelos
+            </a>
+            ,{" "}
+            <a href="/services" className="font-semibold">
+              explorar servicios
+            </a>
+            , o{" "}
+            <a href="/contactUs" className="font-semibold">
+              conéctate con el equipo
+            </a>
+            .
+          </p>
+        </div>
+      </>
+    ),
+  }
 
 };
