@@ -111,7 +111,7 @@ export default function DealerQuote({ data }) {
 
           {/* Right: Form */}
           <div className="bg-[#0B204F] p-10 lg:p-16 text-white">
-            <h2 className="text-3xl text-[#F41E1E] font-medium mb-2">{formCopy?.heading}</h2>
+            <h2 className="text-3xl text-white font-medium mb-2">{formCopy?.heading}</h2>
             <p className="text-gray-300 mb-8 text-sm">{formCopy?.subheading}</p>
 
             <form ref={formRef} id="dealer-quote-form" onSubmit={handleSubmit} className="space-y-4">
