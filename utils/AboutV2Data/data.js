@@ -36,8 +36,7 @@ export const aboutPageDataEn = {
   stats: {
     items: [
       { value: "15+", label: "Years of Excellence" },
-      { value: "800+", label: "Hulls Delivered" },
-      { value: "50", label: "Dealer Locations" },
+      { value: "1200+", label: "Hulls Delivered" },
       { value: "10yr", label: "Hull Warranty" },
     ],
   },

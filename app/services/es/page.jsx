@@ -46,7 +46,7 @@ export const metadata = {
 export default function page() {
   return (
     <main>
-      <HeroBanner heading={"Nuestros Servicios"} />
+      <HeroBanner heading={"Nuestros Servicios"} bgImage={"/images/boats/sp660/image1.webp"}  />
       <ModelV2 servicesData={servicesDataSpanish} />
     </main>
   );

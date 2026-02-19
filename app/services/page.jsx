@@ -56,7 +56,7 @@ export default function page() {
         }}
       />
       <main>
-        <HeroBanner heading={"Our Services"} />
+        <HeroBanner heading={"Our Services"} bgImage={"/images/boats/sp660/image1.webp"}  />
         <ModelV2 servicesData={servicesData} />
       </main>
     </>

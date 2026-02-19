@@ -47,7 +47,7 @@ export const metadata = {
 export default function page() {
   return (
     <main>
-      <HeroBanner heading="Garantía" />
+      <HeroBanner heading="Garantía" bgImage={"/images/boats/sp820/image1.webp"} />
       <WarrantyV2 data={warrantyDataSpanish} />
        <ToastContainer
         position="top-center"

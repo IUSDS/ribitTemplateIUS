@@ -16,7 +16,9 @@ export const NAV_LINKS = [
 
 /**
  * Series definitions used for catalog + cards (logic backbone).
- * Titles/descriptions shown to users must come from Home V2 data (localized).
+ * Titles/descriptions shown to users must come from Home V2  *
+ * NOTE: These series images may be used by other sections (e.g., series cards).
+ * Boat *model* cards/modals must NOT fall back to these images.
  */
 const normalizePublicPath = (p) => {
   if (!p) return p;
@@ -25,18 +27,15 @@ const normalizePublicPath = (p) => {
 };
 
 export const BOAT_SERIES = [
-  { id: "classic", legacyTitle: "Classic", imageUrl: normalizePublicPath("./images/boats/CL520.webp") },
-  { id: "sport", legacyTitle: "Sport", imageUrl: normalizePublicPath("./images/boats/SP420.webp") },
-  { id: "hybrid", legacyTitle: "Hybrid", imageUrl: normalizePublicPath("./images/boats/H520.webp") },
-  {
-    id: "patrol",
-    legacyTitle: "Patrol",
-  },
+  { id: "classic", legacyTitle: "Classic", imageUrl: normalizePublicPath("./images/boats/cl520/image1.webp") },
+  { id: "sport", legacyTitle: "Sport", imageUrl: normalizePublicPath("./images/boats/sp560/image1.webp") },
+  { id: "hybrid", legacyTitle: "Hybrid", imageUrl: normalizePublicPath("./images/boats/h760/image1.webp") },
+  { id: "patrol", legacyTitle: "Patrol", imageUrl: normalizePublicPath("./images/boats/p540/image1.webp") },
 ];
 
 export const SERIES_TITLE_TO_ID = BOAT_SERIES.reduce((acc, s) => {
   acc[s.legacyTitle] = s.id;
-  acc[s.id] = s.id; // allow passing ids too
+  acc[s.id] = s.id;
   return acc;
 }, {});
 
@@ -57,117 +56,90 @@ export const getLengthValue = (lenStr) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-const createModel = (code, seriesId, imageUrl, extra = {}) => {
-  const numPart = code.replace(/\D/g, "");
-  const raw = parseInt(numPart || "0", 10);
-  const lengthM = (raw / 100).toFixed(1) + "m";
+const boatSlug = (code) => String(code || "").toLowerCase();
 
+/**
+ * Model length calculation
+ * - Normal codes: 330 => 3.3m, 1000 => 10.0m
+ * - SP20 is an edge case in the spreadsheet (20ft) => ~6.1m
+ */
+const lengthFromCode = (code) => {
+  const numPart = String(code || "").replace(/\D/g, "");
+  const raw = parseInt(numPart || "0", 10);
+  if (!Number.isFinite(raw) || raw <= 0) return "0.0m";
+
+  const meters = raw < 100 ? raw * 0.3048 : raw / 100;
+  return `${meters.toFixed(1)}m`;
+};
+
+// Convention-based folder + filenames in /public:
+// public/images/boats/<boatSlug>/image1.webp ... image4.webp
+export const boatImagePath = (code, index = 1) => `/images/boats/${boatSlug(code)}/image${index}.webp`;
+export const boatGalleryBasePath = (code) => `/images/boats/${boatSlug(code)}`;
+
+const createModel = (code, seriesId, extra = {}) => {
   return {
-    id: code.toLowerCase(),
+    id: boatSlug(code),
     name: code,
-    length: lengthM,
+    length: lengthFromCode(code),
     seriesId,
-    imageUrl,
+    // Card cover must always be image1.webp (no fallbacks to other boat images)
+    imageUrl: boatImagePath(code, 1),
+    galleryBasePath: boatGalleryBasePath(code),
     ...extra,
   };
 };
 
-const IMG_CLASSIC = BOAT_SERIES.find((s) => s.id === "classic")?.imageUrl;
-const IMG_SPORT = BOAT_SERIES.find((s) => s.id === "sport")?.imageUrl;
-const IMG_HYBRID = BOAT_SERIES.find((s) => s.id === "hybrid")?.imageUrl;
-const IMG_PATROL = BOAT_SERIES.find((s) => s.id === "patrol")?.imageUrl;
-
-// Specific image for SP560 (Google Drive direct embed)
-const IMG_SP560 = "https://drive.google.com/uc?export=view&id=1gRg3WlGV4I1dEhn--DRyX5vNBJ9ZWzZP";
-
-// Client-provided images (WEBP) placed in /public with exact filenames
-const CLIENT_IMAGE_MODELS = new Set([
-  "CL330",
-  "CL360",
-  "CL390",
-  "CL420",
-  "CL460",
-  "CL520",
-  "H330SP",
-  "H330CL",
-  "H360",
-  "H390",
-  "H420",
-  "H520",
-  "H660",
-  "H760",
-  "H820",
-  "SP330",
-  "SP360",
-  "SP390",
-  "SP420",
-  "SP520",
-  "SP560",
-  "SP660",
-  "SP680",
-  "SP820",
-  "SP900",
-]);
-
-const clientWebp = (code) => `./images/boats/${code}.webp`;
-
-const resolveImage = (code, fallback) =>
-  CLIENT_IMAGE_MODELS.has(code) ? clientWebp(code) : normalizePublicPath(fallback);
-
 /**
  * ALL_MODELS is the single source of truth for catalog rendering.
- * Uses seriesId (not translated labels).
+ * IMPORTANT: Model names MUST match the client's spreadsheet exactly.
  */
 export const ALL_MODELS = [
-  // Classic
-  createModel("CL330", "classic", resolveImage("CL330", IMG_CLASSIC)),
-  createModel("CL360", "classic", resolveImage("CL360", IMG_CLASSIC)),
-  createModel("CL390", "classic", resolveImage("CL390", IMG_CLASSIC)),
-  createModel("CL420", "classic", resolveImage("CL420", IMG_CLASSIC)),
-  createModel("CL460", "classic", resolveImage("CL460", IMG_CLASSIC)),
-  createModel("CL520", "classic", resolveImage("CL520", IMG_CLASSIC)),
+  // Classic (Spreadsheet-accurate)
+  createModel("CL330", "classic"),
+  createModel("CL360", "classic"),
+  createModel("CL390", "classic"),
+  createModel("CL420", "classic"),
+  createModel("CL460", "classic"),
+  createModel("CL520", "classic"),
 
-  // Sport
-  createModel("SP330", "sport", resolveImage("SP330", IMG_SPORT)),
-  createModel("SP360", "sport", resolveImage("SP360", IMG_SPORT)),
-  createModel("SP390", "sport", resolveImage("SP390", IMG_SPORT)),
-  createModel("SP420", "sport", resolveImage("SP420", IMG_SPORT)),
-  createModel("SP460", "sport", resolveImage("SP460", IMG_SPORT)),
-  createModel("SP520", "sport", resolveImage("SP520", IMG_SPORT)),
-  {
-    id: "sp560",
-    name: "SP560",
-    length: "5.6m",
-    seriesId: "sport",
-    imageUrl: resolveImage("SP560", IMG_SP560),
-    description:
-      "The SP560 defines versatility with its sleek grey profile, stainless steel roll bar, and premium teak decking. Equipped with an ergonomic console and ample seating, it is perfect for both high-performance runs and family leisure.",
-  },
-  createModel("SP660", "sport", resolveImage("SP660", IMG_SPORT)),
-  createModel("SP680", "sport", resolveImage("SP680", IMG_SPORT)),
-  createModel("SP820", "sport", resolveImage("SP820", IMG_SPORT)),
-  createModel("SP900", "sport", resolveImage("SP900", IMG_SPORT)),
+  // Sport (Spreadsheet-accurate)
+  createModel("SP330", "sport"),
+  createModel("SP360", "sport"),
+  createModel("SP390", "sport"),
+  createModel("SP420", "sport"),
+  createModel("SP460", "sport"), //no images
+  createModel("SP520", "sport"), //no images
+  createModel("SP560", "sport"),
+  createModel("SP660", "sport"),
+  createModel("SP680", "sport"),
+   //sp 760 not mentioned in the sheet, folder exists.
+  createModel("SP820", "sport"),
+  createModel("SP900", "sport"),
+  createModel("SP20", "sport"),
 
-  // Hybrid
-  createModel("H330CL", "hybrid", resolveImage("H330CL", IMG_HYBRID)),
-  createModel("H330", "hybrid", resolveImage("H330SP", IMG_HYBRID)), // image code differs
-  createModel("H360SP", "hybrid", resolveImage("H360", IMG_HYBRID)),
-  createModel("H390", "hybrid", resolveImage("H390", IMG_HYBRID)),
-  createModel("H420", "hybrid", resolveImage("H420", IMG_HYBRID)),
-  createModel("H520", "hybrid", resolveImage("H520", IMG_HYBRID)),
-  createModel("H660", "hybrid", resolveImage("H660", IMG_HYBRID)),
-  createModel("H760", "hybrid", resolveImage("H760", IMG_HYBRID)),
-  createModel("H820", "hybrid", resolveImage("H820", IMG_HYBRID)),
+  // Hybrid (Spreadsheet-accurate)
+  //image folder renamed h330SP and 330CL Properly (h330CL --> h330 (for website temporarily))
+  createModel("H330CL", "hybrid"), //H330M --> H330CL
+  createModel("H330SP", "hybrid"), //H330 --> H330SP
+  createModel("H360", "hybrid"),
+  createModel("H390", "hybrid"),
+  createModel("H420", "hybrid"),
+  createModel("H520", "hybrid"),
+  createModel("H660", "hybrid"),
+  createModel("H760", "hybrid"),
+  createModel("H820", "hybrid"), //no images
 
-  // Patrol
-  createModel("P520", "patrol", IMG_PATROL),
-  createModel("P540", "patrol", IMG_PATROL),
-  createModel("P560", "patrol", IMG_PATROL),
-  createModel("P600", "patrol", IMG_PATROL),
-  createModel("P660", "patrol", IMG_PATROL),
-  createModel("P670", "patrol", IMG_PATROL),
-  createModel("P760", "patrol", IMG_PATROL),
-  createModel("P860", "patrol", IMG_PATROL),
+  // Patrol (Spreadsheet-accurate)
+  createModel("P520", "patrol"), //no images
+  createModel("P540", "patrol"),
+  createModel("P560", "patrol"), //no images
+  createModel("P600", "patrol"),
+  createModel("P660", "patrol"),
+  createModel("P670", "patrol"), //no images
+  createModel("P760", "patrol"), //no images
+  createModel("P860", "patrol"), //no images
+  createModel("P1000", "patrol"),
 ];
 
 // Global min/max for length slider

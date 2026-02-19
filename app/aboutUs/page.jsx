@@ -62,7 +62,10 @@ export default function page() {
         }}
       />
       <main className="flex flex-col gap-20">
-      <HeroBanner heading={"About Us"} />
+      <HeroBanner
+        heading={"About Us"}
+        bgImage={"/images/boats/cl390/image1.webp"} 
+      />
 
       <AboutStoryHeader data={aboutPageDataEn.header} />
       <AboutStorySplit data={aboutPageDataEn.split} />

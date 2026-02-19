@@ -111,11 +111,11 @@ export const homeV2Data = {
 
   dealerQuote: {
     map: {
-      findDealer: "Find a Dealer",
+      findDealer: "Find a Der",
       scrollToForm: "Scroll to quote form",
     },
     form: {
-      heading: "DEALER AND QUOTE",
+      heading: "GET A CUSTOM QUOTE",
       subheading: "Get in touch for pricing and availability.",
       placeholders: {
         name: "Name",
@@ -250,7 +250,7 @@ export const homeV2DataSpanish = {
       scrollToForm: "Ir al formulario",
     },
     form: {
-      heading: "DISTRIBUIDOR Y COTIZACIÓN",
+      heading: "OBTENER UNA COTIZACIÓN PERSONALIZADA",
       subheading: "Contáctanos para precios y disponibilidad.",
       placeholders: {
         name: "Nombre",

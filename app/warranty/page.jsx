@@ -57,7 +57,7 @@ export default function page() {
         }}
       />
       <main>
-        <HeroBanner heading="Warranty" buttonText={"Register Your Boat"} buttonLink={"#warranty-form"} buttonOnlyDesktop={false} />
+        <HeroBanner heading="Warranty" buttonText={"Register Your Boat"} buttonLink={"#warranty-form"} buttonOnlyDesktop={false} bgImage={"/images/boats/sp820/image1.webp"}  />
         <WarrantyV2 data={warrantyData} />;
         <ToastContainer
           position="top-center"
