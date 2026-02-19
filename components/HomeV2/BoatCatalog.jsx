@@ -18,11 +18,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 function BoatImage({ src, alt, className, comingSoonLabel }) {
   const [failed, setFailed] = useState(false);
+
+  // Reset error state when the src changes (important when browsing models)
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -50,6 +57,11 @@ function BoatImage({ src, alt, className, comingSoonLabel }) {
   );
 }
 
+function buildCandidateGalleryUrls(model, maxImages = 4) {
+  const base = model?.galleryBasePath || `/images/boats/${model?.id}`;
+  return Array.from({ length: maxImages }, (_, i) => `${base}/image${i + 1}.webp`);
+}
+
 export default function BoatCatalog({ data }) {
   const router = useRouter();
 
@@ -69,6 +81,10 @@ export default function BoatCatalog({ data }) {
   const [activeSeriesId, setActiveSeriesId] = useState("all");
   const [selectedModel, setSelectedModel] = useState(null);
   const [lengthRange, setLengthRange] = useState([GLOBAL_MIN_LENGTH, GLOBAL_MAX_LENGTH]);
+
+  // Modal gallery
+  const [galleryUrls, setGalleryUrls] = useState([]);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
   const closeBtnRef = useRef(null);
 
@@ -97,7 +113,19 @@ export default function BoatCatalog({ data }) {
     const t = window.setTimeout(() => closeBtnRef.current?.focus(), 0);
 
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedModel(null);
+      if (e.key === "Escape") {
+        setSelectedModel(null);
+        return;
+      }
+
+      if (galleryUrls.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        setActiveGalleryIndex((prev) => {
+          const max = galleryUrls.length;
+          const next = e.key === "ArrowRight" ? prev + 1 : prev - 1;
+          return (next + max) % max;
+        });
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -105,6 +133,39 @@ export default function BoatCatalog({ data }) {
       window.clearTimeout(t);
       document.body.style.overflow = prev || "unset";
       window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedModel, galleryUrls.length]);
+
+  // Probe which gallery images exist for this boat.
+  // IMPORTANT: If no images exist, we show ONLY the Coming Soon fallback (no "false" model images).
+  useEffect(() => {
+    if (!selectedModel) {
+      setGalleryUrls([]);
+      setActiveGalleryIndex(0);
+      return;
+    }
+
+    let cancelled = false;
+    const candidates = buildCandidateGalleryUrls(selectedModel, 4);
+
+    const probe = (url) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ url, ok: true });
+        img.onerror = () => resolve({ url, ok: false });
+        img.src = url;
+      });
+
+    Promise.all(candidates.map(probe)).then((results) => {
+      if (cancelled) return;
+
+      const okUrls = results.filter((r) => r.ok).map((r) => r.url);
+      setGalleryUrls(okUrls);
+      setActiveGalleryIndex(0);
+    });
+
+    return () => {
+      cancelled = true;
     };
   }, [selectedModel]);
 
@@ -181,6 +242,12 @@ export default function BoatCatalog({ data }) {
 
     return `${seriesDesc} ${rendered}`.trim();
   };
+
+  const activeGalleryUrl = selectedModel
+    ? galleryUrls[activeGalleryIndex] || selectedModel.imageUrl
+    : "";
+
+  const hasMultipleImages = galleryUrls.length > 1;
 
   return (
     <section className="py-24 bg-white scroll-mt-[120px]" id="catalog">
@@ -359,7 +426,7 @@ export default function BoatCatalog({ data }) {
           />
 
           <div
-            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] md:h-[90vh] flex flex-col md:flex-row overflow-hidden overflow-y-auto md:overflow-y-hidden"
+            className="relative bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] md:h-[90vh] flex flex-col md:flex-row overflow-hidden overflow-y-auto md:overflow-y-hidden"
             role="dialog"
             aria-modal="true"
             aria-label={selectedModel.name}
@@ -367,33 +434,108 @@ export default function BoatCatalog({ data }) {
             <button
               ref={closeBtnRef}
               onClick={closeModel}
-              className="absolute top-4 right-4 z-20 p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white md:text-gray-800 md:bg-gray-100 md:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
+              className="absolute top-4 right-4 z-20 p-2 bg-[#0B204F] rounded-full text-white focus:outline-none"
               aria-label={copy?.modal?.closeLabel}
               type="button"
             >
               <X className="w-6 h-6" aria-hidden="true" />
             </button>
 
-            {/* Image */}
-           <div className="w-full md:w-1/2 h-64 md:h-full relative bg-gray-100 md:shrink-0">
+            {/* Left: Gallery */}
+            <div className="w-full md:w-1/2 md:h-full bg-gray-50 md:shrink-0 flex flex-col">
+              <div className="relative w-full h-72 md:h-auto md:flex-1 bg-white">
+                {galleryUrls.length > 0 ? (
+                  <a
+                    href={activeGalleryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block w-full h-full"
+                    aria-label={copy?.modal?.openImageLabel || "Open image"}
+                  >
+                    <BoatImage
+                      src={activeGalleryUrl}
+                      alt={selectedModel.name}
+                      className="w-full h-full object-contain bg-white"
+                      comingSoonLabel={comingSoonLabel}
+                    />
+                  </a>
+                ) : (
+                  <BoatImage
+                    src={selectedModel.imageUrl}
+                    alt={selectedModel.name}
+                    className="w-full h-full object-contain bg-white"
+                    comingSoonLabel={comingSoonLabel}
+                  />
+                )}
 
-              <BoatImage
-                src={selectedModel.imageUrl}
-                alt={selectedModel.name}
-                className="w-full h-full object-cover"
-                comingSoonLabel={comingSoonLabel}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B204F]/80 to-transparent md:hidden" />
-              <div className="absolute bottom-6 left-6 text-white md:hidden">
-                <h3 className="text-3xl font-normal">{selectedModel.name}</h3>
-                <p className="opacity-90 font-medium">
-                  {getSeriesLabel(selectedModel.seriesId)} {copy?.modal?.seriesSuffix}
-                </p>
+                {hasMultipleImages && (
+                  <>
+                    <button
+                      onClick={() =>
+                        setActiveGalleryIndex((prev) => (prev - 1 + galleryUrls.length) % galleryUrls.length)
+                      }
+                      className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center text-[#0B204F] focus:outline-none focus:ring-2 focus:ring-[#F41E1E]"
+                      aria-label={copy?.modal?.prevImageLabel || "Previous image"}
+                      type="button"
+                    >
+                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                    <button
+                      onClick={() =>
+                        setActiveGalleryIndex((prev) => (prev + 1) % galleryUrls.length)
+                      }
+                      className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center text-[#0B204F] focus:outline-none focus:ring-2 focus:ring-[#F41E1E]"
+                      aria-label={copy?.modal?.nextImageLabel || "Next image"}
+                      type="button"
+                    >
+                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
               </div>
+
+              {/* Thumbnails */}
+              {galleryUrls.length > 0 && (
+                <div className="px-4 md:px-6 py-4 bg-gray-50 border-t border-gray-100">
+                  <div className="flex w-full gap-3 overflow-x-auto pb-1 justify-center">
+                    {galleryUrls.map((url, idx) => {
+                      const isActive = idx === activeGalleryIndex;
+                      return (
+                        <button
+                          key={url}
+                          onClick={() => setActiveGalleryIndex(idx)}
+                          className={`relative w-20 h-14 rounded-xl overflow-hidden border transition-all flex-shrink-0 bg-white ${
+                            isActive
+                              ? "border-[#F41E1E] ring-2 ring-[#F41E1E]/30"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                          aria-label={`${copy?.modal?.thumbnailLabel || "Thumbnail"} ${idx + 1}`}
+                          type="button"
+                        >
+                          <BoatImage
+                            src={url}
+                            alt={`${selectedModel.name} ${idx + 1}`}
+                            className="w-full h-full object-contain bg-white"
+                            comingSoonLabel={comingSoonLabel}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Details */}
             <div className="w-full md:w-1/2 p-8 md:p-10 md:pb-12 flex flex-col bg-white md:overflow-y-auto">
+
+              {/* Mobile heading (remove from image area) */}
+              <div className="md:hidden mb-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#0B204F]/10 text-[#0B204F] text-xs font-bold uppercase tracking-wide mb-3 border border-gray-200">
+                  {getSeriesLabel(selectedModel.seriesId)} {copy?.modal?.seriesSuffix}
+                </span>
+                <h3 className="text-3xl font-normal text-[#0B204F] mb-1">{selectedModel.name}</h3>
+              </div>
 
               <div className="hidden md:block mb-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#0B204F]/10 text-[#0B204F] text-xs font-bold uppercase tracking-wide mb-3 border border-gray-200">

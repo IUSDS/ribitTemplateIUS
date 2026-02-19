@@ -57,7 +57,7 @@ export default function page() {
         }}
       />
       <main>
-        <HeroBanner heading={"Contact Us"} />
+        <HeroBanner heading={"Contact Us"} bgImage={"/images/boats/h360/image1.webp"}  />
         <ContactUs contactData={contactData} />
         <ToastContainer
           position="top-center"

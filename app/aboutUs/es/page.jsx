@@ -49,7 +49,7 @@ export const metadata = {
 export default function page() {
   return (
     <main className="flex flex-col gap-20">
-      <HeroBanner heading={"Sobre Nosotros"} />
+      <HeroBanner heading={"Sobre Nosotros"} bgImage={"/images/boats/cl390/image1.webp"} />
       <AboutStoryHeader data={aboutPageDataEs.header} />
       <AboutStorySplit data={aboutPageDataEs.split} />
       <AboutStatsStrip data={aboutPageDataEs.stats} />

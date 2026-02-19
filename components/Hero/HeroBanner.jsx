@@ -9,7 +9,13 @@ import { useEffect, useState } from "react";
  */
 import heroImg from "@/public/images/hero/heroImgNew.webp";
 
-export default function HeroBanner({ hero, heading, subheading }) {
+export default function HeroBanner({
+  hero,
+  heading,
+  subheading,
+  bgImage,      // <-- NEW: pass from page (string "/images/..." OR static import)
+  bgAlt = "",   // <-- NEW: optional alt
+}) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -20,6 +26,8 @@ export default function HeroBanner({ hero, heading, subheading }) {
   // Keep heading flow compatible with existing pages
   const titleText = heading ?? hero?.title ?? hero?.heading ?? "";
   const subText = subheading ?? hero?.subtitle ?? "";
+  const resolvedBg =
+  bgImage ?? hero?.bgImage ?? hero?.image ?? heroImg;
 
   return (
     <section className="relative w-full overflow-hidden bg-black">
@@ -28,8 +36,8 @@ export default function HeroBanner({ hero, heading, subheading }) {
         {/* Background image: stable cover (no abrupt zoom behavior) */}
         <div className="absolute inset-0">
           <Image
-            alt=""
-            src={heroImg}
+            alt={bgAlt}
+            src={resolvedBg}
             fill
             priority
             sizes="100vw"

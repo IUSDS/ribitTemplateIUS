@@ -82,31 +82,15 @@ export default function DealerQuote({ data }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 shadow-2xl rounded-3xl overflow-hidden bg-white">
           {/* Left: Map */}
           <div className="relative bg-[#0B204F]/10 min-h-[400px] lg:min-h-full p-8 flex items-center justify-center overflow-hidden group">
-            <div
-              className="absolute inset-0 z-0 opacity-20 bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-cover bg-center bg-no-repeat grayscale"
-              aria-hidden="true"
+          {/* Left image (add your exact file name later). */}
+            <img
+              src="/images/boats/h760/image1.webp" /* TODO: append your image filename */
+              alt=""
+              draggable="false"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-
-            <div className="absolute top-1/3 left-1/4 animate-bounce duration-[2000ms]" aria-hidden="true">
-              <MapPin className="text-[#F41E1E] h-8 w-8 drop-shadow-lg" fill="currentColor" />
-            </div>
-            <div className="absolute bottom-1/3 right-1/3 animate-bounce duration-[2500ms]" aria-hidden="true">
-              <MapPin className="text-[#F41E1E] h-8 w-8 drop-shadow-lg" fill="currentColor" />
-            </div>
-            <div className="absolute top-1/4 right-1/4 animate-bounce duration-[3000ms]" aria-hidden="true">
-              <MapPin className="text-[#F41E1E] h-8 w-8 drop-shadow-lg" fill="currentColor" />
-            </div>
-
-            <div className="relative z-10">
-              <button
-                onClick={scrollToForm}
-                className="bg-[#0B204F] hover:bg-slate-800 text-white px-6 py-3 rounded-md font-normal shadow-lg transition-transform transform group-hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#F41E1E] focus:ring-offset-2"
-                type="button"
-                aria-label={mapCopy?.scrollToForm}
-              >
-                {mapCopy?.findDealer}
-              </button>
-            </div>
+            {/* Subtle overlay (keeps the layout unchanged, improves legibility if you add content later) */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0B204F]/35 via-[#0B204F]/15 to-transparent pointer-events-none" />
           </div>
 
           {/* Right: Form */}
