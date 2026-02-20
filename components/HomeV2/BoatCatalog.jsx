@@ -25,37 +25,16 @@ import { useRouter } from "next/navigation";
 
 function BoatImage({ src, alt, className, comingSoonLabel }) {
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef(null);
 
   // Reset error state when the src changes (important when browsing models)
   useEffect(() => {
     setFailed(false);
-    setLoaded(false);
   }, [src]);
 
-  // Production-safe: handle cases where load/error happens before React hydration
-  useEffect(() => {
-    const el = imgRef.current;
-    if (!el) return;
-
-    const raf = window.requestAnimationFrame(() => {
-      const node = imgRef.current;
-      if (!node) return;
-      if (node.complete) {
-        if (node.naturalWidth > 0) setLoaded(true);
-        else setFailed(true);
-      }
-    });
-
-    return () => window.cancelAnimationFrame(raf);
-  }, [src]);
-
-  return (
-    <div className="relative w-full h-full">
-      {/* Coming Soon is always present behind the image so broken-img UI never shows */}
+  if (!src || failed) {
+    return (
       <div
-        className={`absolute inset-0 flex items-center justify-center text-white font-normal tracking-wide ${
+        className={`w-full h-full flex items-center justify-center text-white font-normal tracking-wide ${
           className || ""
         }`}
         style={{ background: "linear-gradient(135deg, #F41E1E 0%, #0B204F 100%)" }}
@@ -63,21 +42,18 @@ function BoatImage({ src, alt, className, comingSoonLabel }) {
       >
         {comingSoonLabel}
       </div>
+    );
+  }
 
-      {/* Only render the <img> if we have a src and it hasn't failed */}
-      {src && !failed ? (
-        <img
-          ref={imgRef}
-          src={src}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className={`${className || ""} ${loaded ? "opacity-100" : "opacity-0"} transition-opacity duration-200`}
-        />
-      ) : null}
-    </div>
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
   );
 }
 
@@ -520,15 +496,15 @@ export default function BoatCatalog({ data }) {
 
               {/* Thumbnails */}
               {galleryUrls.length > 0 && (
-                <div className="px-4 md:px-6 py-4 bg-gray-50 border-t border-gray-100">
-                  <div className="flex w-full gap-3 overflow-x-auto pb-1 justify-center">
+                <div className="px-4 md:px-6 py-2 bg-gray-50 border-t border-gray-100">
+                  <div className="flex w-full gap-3 overflow-x-auto justify-center">
                     {galleryUrls.map((url, idx) => {
                       const isActive = idx === activeGalleryIndex;
                       return (
                         <button
                           key={url}
                           onClick={() => setActiveGalleryIndex(idx)}
-                          className={`relative w-20 h-14 rounded-xl overflow-hidden border transition-all flex-shrink-0 bg-white ${
+                          className={`relative w-20 h-20 rounded-xl overflow-hidden border transition-all flex-shrink-0 bg-white ${
                             isActive
                               ? "border-[#F41E1E] ring-2 ring-[#F41E1E]/30"
                               : "border-gray-200 hover:border-gray-300"
