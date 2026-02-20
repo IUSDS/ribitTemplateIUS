@@ -25,16 +25,37 @@ import { useRouter } from "next/navigation";
 
 function BoatImage({ src, alt, className, comingSoonLabel }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef(null);
 
   // Reset error state when the src changes (important when browsing models)
   useEffect(() => {
     setFailed(false);
+    setLoaded(false);
   }, [src]);
 
-  if (!src || failed) {
-    return (
+  // Production-safe: handle cases where load/error happens before React hydration
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el) return;
+
+    const raf = window.requestAnimationFrame(() => {
+      const node = imgRef.current;
+      if (!node) return;
+      if (node.complete) {
+        if (node.naturalWidth > 0) setLoaded(true);
+        else setFailed(true);
+      }
+    });
+
+    return () => window.cancelAnimationFrame(raf);
+  }, [src]);
+
+  return (
+    <div className="relative w-full h-full">
+      {/* Coming Soon is always present behind the image so broken-img UI never shows */}
       <div
-        className={`w-full h-full flex items-center justify-center text-white font-normal tracking-wide ${
+        className={`absolute inset-0 flex items-center justify-center text-white font-normal tracking-wide ${
           className || ""
         }`}
         style={{ background: "linear-gradient(135deg, #F41E1E 0%, #0B204F 100%)" }}
@@ -42,18 +63,21 @@ function BoatImage({ src, alt, className, comingSoonLabel }) {
       >
         {comingSoonLabel}
       </div>
-    );
-  }
 
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className={className}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-    />
+      {/* Only render the <img> if we have a src and it hasn't failed */}
+      {src && !failed ? (
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`${className || ""} ${loaded ? "opacity-100" : "opacity-0"} transition-opacity duration-200`}
+        />
+      ) : null}
+    </div>
   );
 }
 
