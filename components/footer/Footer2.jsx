@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Map from "../map/Map";
+import PartnersSection from "./ParternsSection";
 
 /**
  * Footer2 component.
@@ -13,6 +14,7 @@ import Map from "../map/Map";
 export default function Footer2({ footerData }) {
     return (
         <>
+        <PartnersSection />
             <article className="pt-12 z-20 flex flex-col justify-start bg-primary items-center relative ">
                 <section className="flex w-full sm:w-auto flex-wrap flex-col sm:flex-row z-10 justify-evenly  md:border-b-[1px] border-primary2 items-start sm:items-center ">
                     {footerData.contactDetails.map((info, index) => {
