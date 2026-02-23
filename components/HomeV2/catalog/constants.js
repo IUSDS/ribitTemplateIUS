@@ -111,12 +111,12 @@ export const ALL_MODELS = [
   createModel("SP460", "sport"), //no images
   createModel("SP520", "sport"), //no images
   createModel("SP560", "sport"),
+  createModel("SP600", "sport"), //changed from 20
   createModel("SP660", "sport"),
   createModel("SP680", "sport"),
    //sp 760 not mentioned in the sheet, folder exists.
   createModel("SP820", "sport"),
   createModel("SP900", "sport"),
-  createModel("SP20", "sport"),
 
   // Hybrid (Spreadsheet-accurate)
   //image folder renamed h330SP and 330CL Properly (h330CL --> h330 (for website temporarily))
@@ -131,9 +131,9 @@ export const ALL_MODELS = [
   createModel("H820", "hybrid"), //no images
 
   // Patrol (Spreadsheet-accurate)
-  createModel("P520", "patrol"), //no images
+  // createModel("P520", "patrol"), //no images //not publishing this model
   createModel("P540", "patrol"),
-  createModel("P560", "patrol"), //no images
+  createModel("P560", "patrol"),
   createModel("P600", "patrol"),
   createModel("P660", "patrol"),
   createModel("P670", "patrol"), //no images
