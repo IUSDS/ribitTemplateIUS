@@ -1185,6 +1185,248 @@ export const blogsDataEnglish = {
       </>
     ),
   },
+  ribitBlog5: {
+  tags: ["rib"],
+  slug: "ribitBlog5",
+  heading: "Exploring RIB-IT Boat Models: Which One Is Right for You?",
+  subHeading: "A Day on the Water with RIB-IT Boats",
+  coverImage: "/images/blogs/blog5-cover.webp",
+  bannerImage: "/images/blogs/blog5-inside.webp",
+  date: "February 22, 2026",
+  authorDescription: "Expert Boating Enthusiasts",
+  author: "RIB-IT Team",
+  authorImg: "",
+  SeoTitle: "RIB-IT Boat Models: Classic, Sport, Hybrid & Patrol",
+  SeoDescription:
+    "Explore aluminum and hybrid RIB boats built for offshore performance. Compare Classic, Sport, Hybrid, and Patrol models to find the right fit.",
+  content: (
+    <>
+      <div
+        style={{ maxWidth: "900px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          When it comes to performance RIB boats, few names reflect precision,
+          strength, and uncompromising craftsmanship like{" "}
+          <a href="/" className="font-semibold">
+            RIB-IT Boats
+          </a>
+          . As one of the rising RIB boat manufacturers the USA is watching
+          closely, RIB-IT has built a reputation for high-performance boats that
+          thrive in demanding marine environments.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Built on a foundation of engineering discipline, every model reflects a
+          commitment to durability, offshore-ready stability, and long-term
+          ownership value. If you’re shopping for a new RIB and want a clear way
+          to choose, this guide breaks down the four core lines:{" "}
+          <b>Classic, Sport, Hybrid, and Patrol.</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Want the full lineup at a glance?{" "}
+          <a href="/models" className="font-semibold">
+            Explore our models
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "900px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          The RIB-IT Philosophy: Precision Without Compromise
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Before comparing models, it helps to understand what stays consistent
+          across every build. RIB-IT focuses on marine-grade aluminum hull
+          construction for strength, longevity, and corrosion resistance, paired
+          with premium inflatable Hypalon tubes for stability and added safety.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          The result is a lineup of saltwater-ready RIBs engineered to withstand
+          impact, reduce maintenance friction, and deliver reliable offshore
+          performance year after year.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          The Classic RIB: Timeless Performance and Practical Versatility
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          The <b>Classic</b> is where purposeful design meets everyday usability.
+          It’s ideal for boaters who want dependable performance without
+          unnecessary complexity. With its aluminum hull foundation, the Classic
+          delivers impact resistance and structural rigidity that translates to a
+          stable ride and predictable handling.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          If you’re a first-time buyer who still wants serious build quality, the
+          Classic is a smart entry point into long-term ownership.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Want help choosing options for your use-case?{" "}
+          <a href="/contactUs" className="font-semibold">
+            Contact us
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          The Sport RIB: Performance Meets Adventure
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          If you crave speed, agility, and a more aggressive on-water feel, the{" "}
+          <b>Sport</b> model pushes performance further. It’s designed to cut
+          cleanly through chop with responsive steering and hull geometry tuned
+          for dynamic handling.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Thanks to aluminum hull strength, the Sport maintains durability even
+          under high-speed stress. It’s built for boaters who want excitement
+          without sacrificing structural integrity.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          The Hybrid RIB: The Signature RIB-IT Advantage
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          The <b>Hybrid</b> represents the core of RIB-IT’s innovation. Built as
+          next-generation hybrid RIB boats, these models combine:
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Advanced aluminum hull performance</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Premium inflatable tube stability</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Intelligent weight distribution</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Multi-purpose deck configurations</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          If your boating lifestyle includes family cruising, offshore fishing,
+          diving excursions, and longer coastal runs, the Hybrid stands out for
+          its balance: refined yet rugged, comfortable yet powerful.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Explore Hybrid-ready configurations in our{" "}
+          <a href="/models" className="font-semibold">
+            lineup
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          The Patrol RIB: Built for Demanding Operations
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          The <b>Patrol</b> model is engineered for serious offshore work. Built
+          for law enforcement, marine safety teams, and commercial operators, it
+          emphasizes structural reinforcement and mission-ready configurations.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Best suited for:
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Government and rescue operations</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Security patrols</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Dive support teams</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>High-traffic coastal monitoring</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          If your mission requires resilience and repeatable performance in harsh
+          conditions, Patrol delivers.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1100px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          How to Choose the Right Model
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Choosing the right RIB comes down to how you use the water:
+          recreational reliability, high-energy performance, multi-purpose
+          versatility, or mission-grade durability. Across every category,
+          RIB-IT’s commitment stays the same: aluminum hull integrity, stability,
+          reduced maintenance burden, and long-term confidence backed by support.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Ready to narrow it down?{" "}
+          <a href="/models" className="font-semibold">
+            Compare models
+          </a>{" "}
+          or{" "}
+          <a href="/contactUs" className="font-semibold">
+            talk to the team
+          </a>
+          .
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Learn more about ownership support through{" "}
+          <a href="/services" className="font-semibold">
+            Services
+          </a>{" "}
+          and long-term coverage on{" "}
+          <a href="/warranty" className="font-semibold">
+            Warranty
+          </a>
+          .
+        </p>
+      </div>
+    </>
+  ),
+},
 
 };
 
@@ -2422,6 +2664,249 @@ export const blogsDataSpanish = {
         </div>
       </>
     ),
-  }
+  },
+  ribitBlog5: {
+  tags: ["rib"],
+  slug: "ribitBlog5",
+  heading: "Explorando los modelos de RIB-IT: ¿Cuál es el adecuado para ti?",
+  subHeading: "Un Día en el Agua con los Barcos RIB-IT",
+  coverImage: "/images/blogs/blog5-cover.webp",
+  bannerImage: "/images/blogs/blog5-inside.webp",
+  date: "22 de febrero de 2026",
+  authorDescription: "Expertos en Navegación",
+  author: "Equipo RIB-IT",
+  authorImg: "",
+  SeoTitle: "Modelos de RIB-IT: Classic, Sport, Hybrid y Patrol",
+  SeoDescription:
+    "Explora RIB de aluminio y RIB híbridos diseñados para rendimiento offshore. Compara Classic, Sport, Hybrid y Patrol para encontrar el modelo ideal.",
+  content: (
+    <>
+      <div
+        style={{ maxWidth: "900px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Cuando se trata de RIB de alto rendimiento, pocos nombres representan
+          precisión, fortaleza y fabricación sin concesiones como{" "}
+          <a href="/" className="font-semibold">
+            RIB-IT Boats
+          </a>
+          . Como uno de los fabricantes de RIB en ascenso en EE. UU., RIB-IT ha
+          construido una reputación basada en embarcaciones que rinden en
+          entornos marinos exigentes.
+        </p>
 
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Sobre una base de disciplina de ingeniería, cada modelo refleja un
+          enfoque en durabilidad, estabilidad lista para alta mar y valor de
+          propiedad a largo plazo. Si estás buscando un nuevo RIB y quieres una
+          forma clara de decidir, esta guía compara las cuatro líneas principales:{" "}
+          <b>Classic, Sport, Hybrid y Patrol.</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          ¿Quieres ver toda la gama?{" "}
+          <a href="/models" className="font-semibold">
+            Explora los modelos
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "900px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          La filosofía de RIB-IT: precisión sin concesiones
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Antes de comparar modelos, conviene entender lo que se mantiene
+          constante en cada construcción. RIB-IT se enfoca en cascos de aluminio
+          de grado marino por su fortaleza, longevidad y resistencia a la
+          corrosión, combinados con tubos inflables Hypalon premium para
+          estabilidad y seguridad adicional.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          El resultado es una línea de RIB listos para agua salada, pensados para
+          soportar impactos, reducir fricción de mantenimiento y ofrecer un
+          rendimiento offshore confiable año tras año.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          Classic: rendimiento atemporal y versatilidad práctica
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          El <b>Classic</b> es donde el diseño con propósito se une a la
+          usabilidad diaria. Es ideal para quienes buscan rendimiento confiable
+          sin complejidad innecesaria. Con casco de aluminio, ofrece resistencia
+          al impacto y rigidez estructural, lo que se traduce en una navegación
+          estable y un manejo predecible.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Si es tu primera compra y quieres calidad real de construcción, el
+          Classic es un excelente punto de partida.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          ¿Quieres elegir el modelo según tu uso?{" "}
+          <a href="/contactUs" className="font-semibold">
+            Contáctanos
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          Sport: rendimiento para aventura
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Si buscas velocidad, agilidad y una sensación más deportiva en el agua,
+          el <b>Sport</b> lleva el rendimiento más lejos. Está pensado para
+          cortar el oleaje con dirección sensible y una geometría de casco
+          afinada para manejo dinámico.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Gracias a la fortaleza del casco de aluminio, el Sport mantiene
+          durabilidad incluso con estrés de alta velocidad. Es para navegantes
+          que quieren emoción sin perder integridad estructural.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          Hybrid: la ventaja distintiva de RIB-IT
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          El <b>Hybrid</b> representa el núcleo de la innovación de RIB-IT. Como
+          RIB híbridos de nueva generación, combinan:
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Rendimiento avanzado del casco de aluminio</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Estabilidad premium de los tubos inflables</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Distribución de peso inteligente</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Configuraciones de cubierta multiuso</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Si tu estilo de navegación incluye cruceros familiares, pesca offshore,
+          buceo y recorridos costeros largos, el Hybrid destaca por su equilibrio:
+          refinado pero resistente, cómodo pero potente.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Explora configuraciones Hybrid en la{" "}
+          <a href="/models" className="font-semibold">
+            línea completa
+          </a>
+          .
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1000px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          Patrol: diseñado para operaciones exigentes
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          El <b>Patrol</b> está diseñado para trabajo offshore serio. Pensado
+          para fuerzas de seguridad, equipos de seguridad marítima y operadores
+          comerciales, prioriza refuerzo estructural y configuraciones listas
+          para misiones.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Ideal para:
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Operaciones gubernamentales y rescate</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Patrullaje de seguridad</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Soporte para equipos de buceo</b>
+        </p>
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          <b>Monitoreo costero de alta demanda</b>
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Si tu misión exige resistencia y rendimiento constante en condiciones
+          duras, Patrol es la respuesta.
+        </p>
+      </div>
+
+      <div
+        style={{ maxWidth: "1100px" }}
+        className="flex flex-col justify-center items-center w-full gap-5"
+      >
+        <h2 className="text-primary2 text-[28px] font-medium text-center">
+          Cómo elegir el modelo adecuado
+        </h2>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Elegir el RIB correcto depende de tu uso: confiabilidad recreativa,
+          rendimiento deportivo, versatilidad multiuso o durabilidad de nivel
+          operativo. En todos los casos, el compromiso de RIB-IT se mantiene:
+          integridad del casco de aluminio, estabilidad, menor carga de
+          mantenimiento y confianza a largo plazo con soporte.
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          ¿Listo para decidir?{" "}
+          <a href="/models" className="font-semibold">
+            Compara modelos
+          </a>{" "}
+          o{" "}
+          <a href="/contactUs" className="font-semibold">
+            habla con el equipo
+          </a>
+          .
+        </p>
+
+        <p className="text-primary dark:text-textPrimary text-[17px] text-center">
+          Conoce el soporte de propiedad en{" "}
+          <a href="/services" className="font-semibold">
+            Servicios
+          </a>{" "}
+          y la cobertura de largo plazo en{" "}
+          <a href="/warranty" className="font-semibold">
+            Garantía
+          </a>
+          .
+        </p>
+      </div>
+    </>
+  ),
+},
 };
